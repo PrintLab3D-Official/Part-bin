@@ -42,4 +42,4 @@ Each release is uploaded as its own ZIP (Parts Bin V1, Parts Bin V2 and so on) s
 Removing it
 Run "Uninstall Parts Bin.bat" to remove the app and its shortcut. Back up your data first if you want to keep it.
 License
-Parts Bin is free and open source under the MIT License (see the LICENSE file). Your welcome to use, modify and share it. Made for makers, enjoy.
+Parts Bin is free and open source under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file. You're welcome to use, modify and share it, and any version you share must stay open source under the same licence. Made for makers, enjoy.
