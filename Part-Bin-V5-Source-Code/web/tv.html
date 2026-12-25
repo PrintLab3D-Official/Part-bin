@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parts Bin TV</title>
+<meta http-equiv="Content-Security-Policy" content="img-src 'self' data: blob:">
+<style>
+/* Parts Bin TV, big, readable from across the room, never static (burn-in). */
+/* Redesign (Oct 2026): same flat look and colours as the app's styles, bundled fonts, no glow.
+   Burn-in protection stays: the screen drifts, pages change, header and footer swap sides. */
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/BricolageGrotesque-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/IBMPlexSans-SemiBold.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/IBMPlexMono-SemiBold.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--bg:#1a1e25;--tile:#21262e;--tile2:#21262e;--line:#353c48;--txt:#e6e9ee;--mut:#a2abb8;--in:#4ade80;--low:#f2c14e;--out:#ff8a80;--accent:#3b82f6}
+/* 5.0.1: the TV has its own look (settings.tv.look), separate from the app's theme. Dark is the default. */
+html[data-look="light"]{--bg:#f5f6f8;--tile:#ffffff;--tile2:#ffffff;--line:#d5dae1;--txt:#161b22;--mut:#566070;--in:#16a34a;--low:#8a5a00;--out:#b42318;--accent:#3b82f6}
+html[data-look="black"]{--bg:#000;--tile:#000;--tile2:#000;--line:#2a2f38;--txt:#f2f5fa;--mut:#a2abb8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow:hidden;cursor:none}
+/* the whole screen breathes very slowly around its centre, so nothing sits still and nothing leans to one side */
+#stage{position:absolute;inset:2.2vh 2vw;display:flex;flex-direction:column;animation:breathe 97s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(.986)}}
+header{display:flex;align-items:flex-end;gap:2vw;margin-bottom:1.8vh;opacity:.9}
+header .hi{display:flex;flex-direction:column;min-width:0}
+header .brand{font-size:1.2vw;font-weight:600;color:var(--mut)}
+header h1{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:2.8vw;margin:.2vh 0 0;font-weight:600;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .9s ease}
+header h1.fade{opacity:0}
+header .what{font-size:1.5vw;color:var(--mut);margin-bottom:.5vh;white-space:nowrap}
+header .sp{flex:1}
+header .clock{font-family:"IBM Plex Mono",monospace;font-size:2.4vw;font-weight:600;font-variant-numeric:tabular-nums}
+#grid{flex:1 1 0;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.4vh 1.2vw;transition:opacity .7s ease;--cols:4;--rows:4}
+#grid>.tile{flex:0 0 calc((100% - (var(--cols) - 1) * 1.2vw) / var(--cols) - .5px);height:calc((100% - (var(--rows) - 1) * 1.4vh) / var(--rows) - .5px)}
+#grid.fade{opacity:0}
+.tile .pic.none{border:1px solid var(--line);border-radius:2px;color:var(--mut);font-size:1vw}
+/* A tile: the name gets all the room it needs (it shrinks to fit, never cut
+   off); quantity big on the left, stock and place on the right. */
+.tile{position:relative;background:var(--tile);border:1px solid var(--line);border-radius:3px;padding:1.4vh 1.3vw 1.2vh;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.35vw;background:var(--in)}
+.tile.low::before{background:var(--low)}.tile.out::before{background:var(--out)}
+.tile .top{display:flex;justify-content:space-between;gap:1vw;font-size:1vw;color:var(--mut);letter-spacing:.05em}
+.tile .top .ty{opacity:.85}
+.tile .nm{flex:1 1 auto;min-height:0;overflow:hidden;font-size:1.6vw;font-weight:600;line-height:1.18;margin:.6vh 0 .4vh;word-break:break-word}
+/* photos: big, beside the name, and still */
+.tile .mid{flex:1 1 auto;min-height:0;display:flex;gap:1vw;align-items:stretch;margin:.6vh 0 .4vh}
+.tile .mid .nm{flex:1 1 0;min-width:0;margin:0}
+/* 5.0.1: photos sit straight and still, and stay inside their own box so they never cover text.
+   Only a short fade when a page appears. Burn-in is still avoided: pages change and the screen breathes. */
+.tile .pic{flex:0 0 38%;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:.3vh .2vw}
+.tile .pic img{position:relative;display:block;width:100%;height:100%;object-fit:contain;border-radius:2px}
+@media (prefers-reduced-motion:reduce){#stage{animation:none}}
+.tile .bot{display:flex;align-items:flex-end;gap:1.1vw}
+.tile .qty{font-family:"IBM Plex Mono",monospace;font-size:3vw;font-weight:600;line-height:.9;font-variant-numeric:tabular-nums}
+.tile.low .qty{color:var(--low)}.tile.out .qty{color:var(--out)}
+.tile .side{display:flex;flex-direction:column;min-width:0;flex:1;text-align:right}
+.tile .st{font-size:1.1vw;color:var(--mut);font-weight:600}
+.tile.low .st{color:var(--low)}.tile.out .st{color:var(--out)}
+.tile .loc{font-size:1.25vw;color:var(--txt);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{display:flex;gap:2.4vw;align-items:center;font-size:1.5vw;color:var(--mut);margin-top:1.4vh;opacity:.8}
+footer b{color:var(--txt)}
+footer .dots{display:flex;gap:.5vw;margin-left:auto}
+footer .dots i{width:.9vw;height:.9vw;border-radius:50%;background:var(--line);display:block}
+footer .dots i.on{background:var(--accent)}
+.empty{font-size:2.4vw;color:var(--mut);text-align:center;margin-top:20vh}
+header .hi{flex:1 1 0}
+header .sp{display:none}
+.tile .side{min-width:34%}
+.tile .qty{min-width:0;max-width:66%;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header><div class="hi"><span class="brand">Parts Bin</span><h1 id="hello"></h1></div><span class="what" id="what"></span><span class="sp"></span><span class="clock" id="clock"></span></header>
+  <div id="grid"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="js/tv.js"></script>
+</body>
+</html>
