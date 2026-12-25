@@ -1,0 +1,46 @@
+/* Sidebar, Nov 2026 redesign: grouped, fixed rows, never scrolls. Overrides base.css + clean.css. */
+.sidebar{--row:34px;width:260px!important;min-width:260px;max-width:260px;flex:none;height:100vh;max-height:100vh;overflow:hidden;background:var(--bg2);padding:12px 10px 10px;gap:0;border-right:1px solid var(--line)}
+/* Comfortable = the old (beaa366) sizes, Compact = genuinely tighter. Rows shrink with window height so the sidebar never scrolls. */
+.sidebar{--row:36px;--nfs:14.5px}
+body[data-density="compact"] .sidebar{--row:31px;--nfs:13.5px}
+@media (max-height:900px){.sidebar{--row:34px;--nfs:14.5px}body[data-density="compact"] .sidebar{--row:31px;--nfs:13.5px}}
+@media (max-height:780px){.sidebar{--row:32px;--nfs:14px}body[data-density="compact"] .sidebar{--row:29px;--nfs:13px}}
+@media (max-height:720px){.sidebar{--row:29px;--nfs:13.5px;padding-top:10px}body[data-density="compact"] .sidebar{--row:25px;--nfs:12.5px}}
+@media (max-height:640px){.sidebar{--row:26px;--nfs:13px;padding-top:8px;padding-bottom:8px}body[data-density="compact"] .sidebar{--row:24px;--nfs:12px}}
+.sidebar .resizer{display:none}
+.sidebar .brand{flex:none;padding:4px 10px 10px;gap:10px;display:flex;align-items:center}
+.sidebar .brand .logo{display:block!important;flex:none;width:28px;height:28px;border-radius:0;background:none!important;box-shadow:none;padding:0}
+.sidebar .brand .logo img{width:28px;height:28px;display:block;object-fit:contain}
+.sidebar .brand .bwrap{min-width:0}
+.sidebar .brand .bname{font:600 19px/1.1 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.sidebar .brand .bsub{display:block;font:400 11.5px/1.2 "IBM Plex Sans",sans-serif;color:var(--mut);white-space:nowrap;margin-top:1px}
+@media (max-height:720px){.sidebar .brand .bname{font-size:19px}.sidebar .brand{padding-bottom:6px}}
+.sidebar .nav{flex:none;display:flex;flex-direction:column;gap:0;overflow:visible;min-height:0}
+.sidebar .navtab{display:flex;align-items:center;gap:11px;width:100%;height:var(--row);min-height:var(--row);padding:0 10px;margin:0;border:0;border-radius:3px;background:transparent;color:var(--mut);font-size:var(--nfs);font-weight:400;text-align:left;white-space:nowrap;box-shadow:none;flex:none}
+body:not([data-density="compact"]) .sidebar .navtab,body[data-density="compact"] .sidebar .navtab{padding:0 10px;font-size:var(--nfs);gap:11px;height:var(--row)}
+.sidebar .navtab svg,body:not([data-density="compact"]) .sidebar .navtab svg,body[data-density="compact"] .sidebar .navtab svg{width:calc(var(--nfs) + 3px);height:calc(var(--nfs) + 3px);flex:none;stroke-width:1.75}
+.sidebar .navtab .tabimg{width:17px;height:17px;flex:none}
+.sidebar .navtab .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar .navtab .cnt{flex:none;font-size:12px;color:var(--mut);opacity:.8;font-variant-numeric:tabular-nums}
+.sidebar .navtab:hover{background:var(--bg3);color:var(--txt)}
+.sidebar .navtab.active,body.brightaccent .sidebar .navtab.active{background:rgba(59,130,246,.16);color:var(--txt);border:0;box-shadow:inset 3px 0 0 #3b82f6;font-weight:500}
+.sidebar .navgh{flex:none;font-size:11.5px;color:var(--mut);opacity:.8;padding:12px 10px 4px;letter-spacing:.02em;white-space:nowrap;text-transform:none}
+@media (max-height:720px){.sidebar .navgh{padding:7px 10px 2px}}
+@media (max-height:640px){.sidebar .navgh{padding:5px 10px 1px;font-size:11px}}
+.sidebar .navspace{flex:1;min-height:0}
+.sidebar .sbfoot{flex:none;border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column}
+.sidebar #aiNav,.sidebar .ai-nav{display:none!important}
+.sidebar .navtab.aisb{margin-top:6px;background:#2563eb;color:#fff;font-weight:500;border-radius:3px}
+.sidebar .navtab.aisb:hover{background:#1d4ed8;color:#fff}
+.sidebar .navtab.aisb.active{background:#2563eb;box-shadow:none}
+.sidebar .navtab.aisb svg{stroke:#fff}
+.sidebar .navtab.navmore{color:var(--mut)}
+/* automatic fold when the groups would not fit */
+.sidebar.sbf1 .navgh{display:none}
+.sidebar.sbf2 .nav [data-tab="components"],.sidebar.sbf2 .nav [data-tab="filament"],.sidebar.sbf2 .nav [data-tab="pcbs"],.sidebar.sbf2 .nav [data-tab="screws"],.sidebar.sbf2 .nav .customtab{display:none}
+.sidebar.sbf2 .nav .navtab.active{display:flex}
+.sidebar.sbf2.sbopen .nav [data-tab="components"],.sidebar.sbf2.sbopen .nav [data-tab="filament"],.sidebar.sbf2.sbopen .nav [data-tab="pcbs"],.sidebar.sbf2.sbopen .nav [data-tab="screws"],.sidebar.sbf2.sbopen .nav .customtab{display:flex}
+.sidebar.sbf2.sbopen .nav [data-tab="projects"],.sidebar.sbf2.sbopen .nav [data-tab="orders"],.sidebar.sbf2.sbopen .nav [data-tab="compartments"],.sidebar.sbf2.sbopen .nav [data-tab="archive"]{display:none}
+.sidebar .navtab.navmore{display:none}
+.sidebar.sbf2 .navtab.navmore{display:flex}
+@media(max-width:760px){.sidebar{width:auto!important;min-width:0;max-width:none;height:auto;max-height:none;overflow:visible}}

@@ -1,0 +1,689 @@
+/* =====================================================================
+   Parts Bin, clean layer (Oct 2026 redesign). Loaded LAST.
+   ---------------------------------------------------------------------
+   Flat, solid colours. No gradients, glow, glass or blur. One blue accent
+   (#3b82f6) for the selected tab, focus ring and primary button. Radius 3px
+   (0-2px on tables and drawer cells). Spacing steps 4, 8, 12, 20, 32, 52.
+   Fonts are bundled (assets/fonts, SIL Open Font License), nothing from the web.
+   Colours come from the style tokens in styles-presets.css.
+   ===================================================================== */
+
+@font-face{font-family:"Bricolage Grotesque";src:url(../assets/fonts/BricolageGrotesque-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(../assets/fonts/IBMPlexSans-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(../assets/fonts/IBMPlexSans-SemiBold.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-SemiBold.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:20px;--s5:32px;--s6:52px;--r:3px}
+body{font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- Type ---------- */
+h1,h2,h3,.mhead h2,.mhead h3,.welcome-title,.locktitle{font-family:var(--f-head);font-weight:600;letter-spacing:0}
+h1#greeting{font-family:var(--f-head);font-size:22px;font-weight:600;letter-spacing:0;line-height:1.2}
+.sub{font-size:13px}
+.mono,.cr-id,.cr-lcsc,.cr-price,.cr-qty,.ctlv,.pid,.lblid{font-family:var(--mono)}
+
+/* ---------- Sidebar ---------- */
+.sidebar{background:var(--bg);padding:var(--s4) 0 var(--s3);gap:0}
+.brand{padding:0 var(--s4) var(--s4);gap:10px}
+.brand .logo{width:28px;height:28px;border-radius:0;box-shadow:none;background:none}
+.brand .bname{font-family:var(--f-head);font-weight:600;font-size:15px}
+.brand .bsub{font-family:var(--mono);font-size:11px}
+.nav{gap:0}
+.navtab{padding:7px var(--s4);border-radius:0;font-size:13px;font-weight:400;gap:10px;border-left:2px solid transparent}
+.navtab svg{width:16px;height:16px;stroke-width:1.75}
+.navtab:hover{background:var(--bg2);color:var(--txt)}
+.navtab.active{background:var(--bg2);color:var(--txt);border-left-color:var(--accent);font-weight:600}
+body.brightaccent .navtab.active{color:var(--txt)}
+.ai-nav-glow{display:none!important}
+.navtab.ai-nav{overflow:visible}
+
+/* ---------- Header + buttons ---------- */
+.main{padding:var(--s4) var(--s5) var(--s6)}
+header{margin-bottom:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--line);align-items:flex-end}
+button{border-radius:var(--r);font-size:13px;padding:6px var(--s3)}
+button svg{width:16px;height:16px}
+.btn-primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.08)}
+body[data-style="hc"] .btn-primary{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
+body[data-style="hc"] .btn-primary:hover{background:var(--bg3);filter:none}
+.btn-ghost{background:var(--bg);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--bg2);border-color:var(--ctl)}
+.hsquare{padding:6px}
+
+/* ---------- Status line (replaces the row of stat cards on every tab) ---------- */
+.stats{gap:var(--s4);margin:0 0 var(--s3);padding:0 0 var(--s3);border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap}
+.stat{background:none;border:0;border-radius:0;padding:0;min-width:0;flex:0 0 auto;display:flex;align-items:baseline;gap:6px;position:relative}
+.stat .n{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--txt)}
+.stat .l{text-transform:none;letter-spacing:0;font-size:13px;color:var(--mut)}
+.stat.warn .n{color:var(--amber)}
+.stat.danger .n{color:var(--red)}
+.stat.valstat{margin-left:auto}
+.stat.valstat .n{font-weight:400}
+.stat.valstat.hidden-val .n{filter:none;color:transparent;text-shadow:none;background:var(--bg3);border-radius:2px}
+.stat .valeye{position:static;opacity:1;font-size:12px;padding:0 6px;background:none;border:0;color:var(--accent2)}
+
+/* ---------- Toolbar + search ---------- */
+.toolbar{gap:var(--s2);margin-bottom:var(--s3)}
+.search input[type=text]{border-radius:var(--r);padding:7px 12px 7px 36px;font-size:13px;background:var(--bg);border-color:var(--ctl)}
+select.filt,input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],input[type=url],input[type=password],textarea{border-radius:var(--r)}
+.filtpop{border-radius:var(--r)}
+
+/* ---------- Compact list / list with photos: hairline table, quiet buttons ---------- */
+.grid.compactlist{gap:0}
+.grid.compactlist .crow{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.grid.compactlist .crow:hover,.grid.compactlist .crow:focus-within{background:var(--bg2)}
+.grid.compactlist .crow.low,.grid.compactlist .crow.out{border-left:0;box-shadow:none;outline:0}
+.grid.compactlist .crhead{background:transparent;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--mut)}
+.cr-act .iconbtn{background:transparent;border:0;color:var(--mut);border-radius:var(--r)}
+.cr-act .iconbtn:hover{background:var(--bg3);color:var(--txt)}
+.cr-act .crbuy,.cr-act .crbuy:hover{background:transparent!important;color:var(--green)!important;border:0!important}
+.cr-act .iconbtn[data-label],.cr-act .iconbtn[data-edit],.cr-act .crbuy{opacity:0;transition:opacity .12s}
+.crow:hover .cr-act .iconbtn,.crow:focus-within .cr-act .iconbtn,.crow:hover .cr-act .crbuy,.crow:focus-within .cr-act .crbuy{opacity:1}
+.cr-thumb img,.cr-thumb{border-radius:2px}
+.cr-st{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-right:6px}
+.cr-st svg{width:13px;height:13px}
+.cr-st.out{color:var(--red)}.cr-st.low{color:var(--amber)}
+.crow.out .cr-qty b{color:var(--red)}
+.crow.low .cr-qty b{color:var(--amber)}
+
+/* ---------- Cards (photo view) and project / order / storage cards: flat ---------- */
+.card,.pcard,.ocard,.ccard{border-radius:var(--r);box-shadow:none}
+.card:hover,.pcard:hover,.ocard:hover,.suplink:hover,.ai-card:hover,.drawer:hover{transform:none;box-shadow:none;border-color:var(--ctl)}
+.card.low{border-color:var(--line)}.card.out{border-color:var(--line)}
+.lowbadge,.outbadge{border-radius:2px;font-size:11px;font-weight:600;text-transform:none;letter-spacing:0}
+.buybtn{background:var(--green)!important;color:var(--on-green)!important;border-radius:var(--r)}
+body[data-style="hc"] .buybtn{background:transparent!important;color:var(--green)!important;border:1px solid var(--green)}
+.chip{border-radius:2px}
+.progress>i,.tasks-prog i,.v4-progress i{background:var(--accent)!important}
+.stepper button{border-radius:var(--r)}
+
+/* ---------- Pop-ups ---------- */
+.overlay{background:rgba(10,12,16,.55);backdrop-filter:none!important}
+body[data-style="clean-light"] .overlay{background:rgba(20,30,45,.35)}
+#settingsOverlay{backdrop-filter:none!important}
+.modal{border-radius:var(--r);box-shadow:var(--shadow);background:var(--bg)}
+.toast{border-radius:var(--r)}
+
+/* ---------- Switches, radios, pickers ---------- */
+.densitypick,.fontbtn,.themeswatch,.ob-choice,.ob-kind,.pickcard{border-radius:var(--r)}
+.stylerows{display:flex;flex-direction:column}
+.stylerow{display:flex;align-items:center;gap:var(--s3);padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--txt);text-align:left;width:100%}
+.stylerow:hover{background:var(--bg2)}
+.sr-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ctl);flex:none;position:relative}
+.stylerow.on .sr-radio{border-color:var(--accent)}
+.stylerow.on .sr-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.sr-sw{width:40px;height:24px;border:1px solid var(--ctl);border-radius:2px;flex:none;position:relative}
+.sr-sw i{position:absolute;right:0;top:0;bottom:0;width:10px}
+.sr-name{font-weight:600;width:130px;flex:none}
+.sr-desc{color:var(--mut);font-size:12px}
+
+/* ---------- Notifications: bottom right, never over the header ---------- */
+.pbnstack{top:auto;bottom:var(--s4);right:var(--s4);z-index:70}
+.pbnotif{border-width:1px;border-left-width:3px;border-radius:var(--r);padding:10px 32px 10px 12px;gap:10px;box-shadow:var(--shadow);max-width:min(92vw,360px)}
+.pbnotif .ic{width:auto;height:auto;border-radius:0;background:none!important;color:var(--amber)}
+.pbnotif.tone-bad .ic{color:var(--red)}
+.pbnotif.tone-ok .ic{color:var(--accent2)}
+.pbnotif .t{font-weight:600;font-size:13px}
+.pbnbtn{border-radius:var(--r);box-shadow:none}
+
+/* ---------- Lock screen: the real Parts Bin icon, no gradient box ---------- */
+.lockicon{background:none!important;box-shadow:none!important;width:56px;height:56px}
+.lockicon img{width:56px;height:56px;display:block}
+
+/* ---------- Assistant corner button: flat ---------- */
+.ai-fab{background:var(--accent)!important;animation:none!important;color:var(--on-accent);box-shadow:var(--shadow)}
+.v4-orb{background:var(--accent)!important;animation:v4orbin .6s both!important}
+
+/* ---------- Dashboard: uses the whole width. 1 column small, 2 normal, 3 wide. ---------- */
+.grid.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5);align-items:start}
+.grid.dash>.dash-wide,.grid.dash>.dash-attn{grid-column:1/-1}
+@media (min-width:1600px){.grid.dash{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.dash>.dash-attn{grid-column:span 2}}
+@media (max-width:1100px){.grid.dash{grid-template-columns:minmax(0,1fr)}.grid.dash>.dash-attn{grid-column:1/-1}}
+.dash-sec{padding:var(--s4) 0;border-bottom:1px solid var(--line);min-width:0}
+.dash-sec h2{font-size:15px;margin-bottom:var(--s3);display:flex;gap:var(--s2);align-items:baseline;flex-wrap:wrap}
+.dash-sec h2 small{font:400 12px var(--font);color:var(--mut)}
+.dash-sec .mut{color:var(--mut)}
+.dash-status{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;padding-top:var(--s3)}
+.dash-donut{flex:none}
+.dash-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;flex:none}
+.dash-legend span{display:inline-flex;align-items:center;gap:8px}
+.dl{width:10px;height:10px;display:inline-block}
+.dl.ok{background:var(--accent)}.dl.low{background:var(--amber)}.dl.out{background:var(--red)}
+.dash-ledewrap{flex:1;min-width:280px;padding-left:var(--s4);border-left:1px solid var(--line)}
+.dash-lede{font-size:15px;line-height:1.5;margin:0}
+.dash-lede b{font-weight:600}
+.dash-fc{margin:6px 0 0;color:var(--txt)}
+.dash-meta{margin:6px 0 0;color:var(--mut);font-size:12px}
+.dash-hidden{color:transparent!important;background:var(--bg3);border-radius:2px}
+.dash-link{background:none;border:0;padding:0;color:var(--accent2);font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
+.dash-link:hover{text-decoration:underline}
+.dash-start{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.dash-tablewrap{overflow-x:auto}
+table.dash-t{width:100%;border-collapse:collapse}
+.dash-t th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:6px var(--s2);border-bottom:1px solid var(--line);white-space:nowrap}
+.dash-t td{padding:6px var(--s2);border-bottom:1px solid var(--line);vertical-align:middle}
+.dash-t tr:last-child td{border-bottom:0}
+.dash-t tbody tr{cursor:pointer}
+.dash-t tbody tr:hover td{background:var(--bg2)}
+.dash-t .num{text-align:right;white-space:nowrap}
+.dash-t .r{text-align:right}
+.dash-t .mono,.dash-time{font-family:var(--mono);font-size:12px}
+.dash-small{font-size:12px}
+.dash-more{font-size:12px;margin-top:6px}
+.dash-tag{font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:2px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.dash-st{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12px;white-space:nowrap}
+.dash-st svg{width:13px;height:13px}
+.dash-st.out{color:var(--red)}.dash-st.low{color:var(--amber)}
+.dash-prow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:4px var(--s3);align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dash-prow:last-child{border-bottom:0}
+.dash-prow:hover{background:var(--bg2)}
+.dash-next{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.dash-bar{height:4px;background:var(--bg3);position:relative;display:block}
+.dash-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.dash-list{list-style:none;margin:0;padding:0}
+.dash-list li{display:flex;gap:var(--s3);align-items:center;padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
+.dash-list li:last-child{border-bottom:0}
+.dash-list li>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dash-list svg{width:15px;height:15px;color:var(--mut);flex:none}
+.dash-time{width:64px;flex:none;color:var(--mut)}
+.dash-who{width:52px;flex:none;color:var(--mut);font-size:12px}
+.dash-tick{width:16px;height:16px;padding:0;border:1.5px solid var(--ctl);border-radius:2px;background:none;flex:none}
+.dash-tick.done{background:var(--accent);border-color:var(--accent)}
+.dash-done{color:var(--mut);text-decoration:line-through}
+.dash-sec>.dash-link{margin-top:var(--s2);display:inline-block}
+.dash-cabs{display:flex;flex-wrap:wrap;gap:var(--s5);align-items:flex-start}
+.dash-cab h3{font:600 13px var(--font);margin-bottom:6px}
+.dash-cab h3 span{font-weight:400;color:var(--mut)}
+.dash-cgrid{display:grid;gap:2px}
+.dash-maplegend{flex-direction:row;gap:var(--s4);color:var(--mut);font-size:12px;margin-bottom:var(--s3)}
+.dash-cgrid .cell,.dash-maplegend .cell{width:34px;height:22px;padding:0;border:1px solid var(--line);border-radius:1px;background:transparent;position:relative;cursor:pointer;display:inline-block}
+.dash-maplegend .cell{width:22px;height:14px;cursor:default}
+.dash-cgrid .cell.ok,.dash-maplegend .cell.ok{background:var(--cell-ok);border-color:var(--cell-ok)}
+.dash-cgrid .cell.low,.dash-maplegend .cell.low{background:linear-gradient(to top,var(--amber) 0 45%,transparent 45%);border-color:var(--amber)}
+.dash-cgrid .cell.out,.dash-maplegend .cell.out{border:1.5px solid var(--red)}
+.dash-cgrid .cell.out::before,.dash-cgrid .cell.out::after,.dash-maplegend .cell.out::before,.dash-maplegend .cell.out::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--red);transform:translate(-50%,-50%) rotate(45deg)}
+.dash-cgrid .cell.out::after,.dash-maplegend .cell.out::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.dash-maplegend .cell.out::before,.dash-maplegend .cell.out::after{width:8px}
+.dash-cgrid .cell:hover,.dash-cgrid .cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dash-tip{position:fixed;z-index:75;display:none;background:var(--bg);border:1px solid var(--ctl);border-radius:var(--r);padding:8px 10px;min-width:220px;max-width:340px;font-size:12px;box-shadow:var(--shadow);pointer-events:none}
+.dash-tip b{display:block;margin-bottom:4px;font-size:13px}
+.dash-tip .r{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+
+/* ---------- List rows: columns grow with the window instead of leaving space unused ---------- */
+.crow{grid-template-columns:20px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 150px;min-height:36px;padding:0 8px;gap:12px}
+.grid.photolist .crow{grid-template-columns:46px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 150px;min-height:48px;padding:4px 8px;gap:12px}
+@media (max-width:1180px){.crow{grid-template-columns:20px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 150px}.grid.photolist .crow{grid-template-columns:46px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 150px}}
+@media (max-width:1020px){.crow{grid-template-columns:20px 76px minmax(0,1fr) 100px 116px 150px}.grid.photolist .crow{grid-template-columns:46px 76px minmax(0,1fr) 100px 116px 150px}}
+@media (max-width:880px){.crow{grid-template-columns:20px 76px minmax(0,1fr) 116px 150px}.grid.photolist .crow{grid-template-columns:46px 76px minmax(0,1fr) 116px 150px}}
+@media (max-width:760px){.crow{grid-template-columns:20px minmax(0,1fr) 116px 150px}.grid.photolist .crow{grid-template-columns:46px minmax(0,1fr) 116px 150px}}
+.crow .cr-name{font-weight:400}
+.crow .cr-id{font-weight:400;letter-spacing:0;font-size:12px}
+.crow .cr-qty{align-items:center}
+.crow .cr-qty b{font-size:13px;font-weight:600}
+.crow.crhead>span{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
+.crow .cr-t{opacity:1}
+.cr-thumb{background:var(--bg2)}
+.grid.photolist{gap:0}
+.grid.photolist .crow>span{font-size:13px}
+.grid.photolist .crow .cr-name{font-size:13px;font-weight:400}
+.grid.photolist .crow .cr-id{font-size:12px;letter-spacing:0}
+.grid.photolist .crow .cr-lcsc,.grid.photolist .crow .cr-loc,.grid.photolist .crow .cr-price{font-size:12px}
+.grid.photolist .crow .cr-thumb{width:44px;height:33px;border-radius:2px;background:var(--bg2)}
+.grid.photolist .crow .cr-qty b{font-size:13px}
+.grid.photolist .crow.crhead>span{font-size:12px}
+
+/* ---------- Setup screen, tour and update pictures: flat SVG (js/36-v5film.js) ---------- */
+.pbf{width:100%;height:100%;color:var(--mut);display:flex;align-items:center;justify-content:center;background:var(--bg2)}
+.pbf svg{max-width:100%;max-height:100%}
+.ob-setup-r{background:var(--bg2);box-shadow:none;border:1px solid var(--line)}
+.ob-setup-r .pbf{position:absolute;inset:0;padding:var(--s4)}
+.upd-film{position:relative;min-height:360px;background:var(--bg2);border-left:1px solid var(--line);padding:var(--s4)}
+.wn-art:has(.pbf){height:300px;padding:0}
+.wn-art .pbf{border:1px solid var(--line);border-radius:var(--r)}
+@keyframes pbfPop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes pbfFade{from{opacity:0}to{opacity:1}}
+@keyframes pbfV5{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes pbfTrace{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.pbf-intro .pbf-pop{animation:pbfPop .45s cubic-bezier(.2,.8,.3,1) both}
+.pbf-intro .pbf-fade{animation:pbfFade .5s ease-out .2s both}
+.pbf-intro .pbf-v5{animation:pbfV5 .6s cubic-bezier(.2,.8,.3,1) 1.5s both;transform-box:fill-box;transform-origin:center}
+.pbf-intro .pbf-trace{stroke-dasharray:1000;animation:pbfTrace 1.2s ease-in-out 1.6s both}
+@media (prefers-reduced-motion:reduce){.pbf-intro .pbf-pop,.pbf-intro .pbf-fade,.pbf-intro .pbf-v5,.pbf-intro .pbf-trace{animation:none}}
+.upd-title{font-family:var(--f-head);font-size:22px;font-weight:600;letter-spacing:0}
+.upd-eyebrow{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var(--mut)}
+.olrow .oltxt b{font-size:13px;font-weight:600}
+.olrow .oltxt span{font-size:12px;font-weight:400}
+.welcome-title{font-size:22px}
+.grid.dash{grid-auto-flow:row dense}
+@media (min-width:1600px){
+  .grid.dash>.dash-status{grid-column:span 2}
+  .grid.dash>.dash-wide:not(.dash-status){grid-column:span 1}
+}
+
+/* Sidebar tabs: roomier on Comfortable (the default), tighter on Compact (14 Oct). */
+.navtab{padding:10px var(--s4);font-size:14px;gap:12px}
+.navtab svg{width:18px;height:18px}
+.brand .logo,.brand .logo img{width:32px;height:32px}
+.brand .bname{font-size:16px}
+body[data-density="compact"] .navtab{padding:6px var(--s4);font-size:13px;gap:10px}
+body[data-density="compact"] .navtab svg{width:16px;height:16px}
+/* Final dashboard layout (overrides the rules above):
+   2 columns normally: status | orders, needs attention full width, then pairs.
+   3 columns from 1900px: status and needs attention take 2 columns each. */
+.grid.dash>.dash-wide,.grid.dash>.dash-wide:not(.dash-status){grid-column:span 1}
+.grid.dash>.dash-attn{grid-column:1/-1}
+.grid.dash>.dash-status{grid-column:span 1}
+@media (min-width:1600px){.grid.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.dash>.dash-status{grid-column:span 1}.grid.dash>.dash-attn{grid-column:1/-1}}
+@media (min-width:1900px){.grid.dash{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.dash>.dash-status,.grid.dash>.dash-attn{grid-column:span 2}}
+@media (max-width:1100px){.grid.dash>*{grid-column:1/-1!important}}
+.dash-status .dash-ledewrap{min-width:240px}
+
+/* Green = good (14 Oct): Buy, Mark arrived, done ticks and "in stock" use it. */
+[data-arr]{background:var(--green)!important;color:var(--on-green)!important;border-color:var(--green)!important}
+body[data-style="hc"] [data-arr]{background:transparent!important;color:var(--green)!important}
+.task-check{color:var(--on-green)!important;display:grid!important;place-items:center!important;padding:0!important;line-height:0}
+.task-check svg{display:block;width:13px;height:13px;margin:0}
+.task-row.done .task-check,.cal-task.done .task-check,.dash-tick.done{background:var(--green);border-color:var(--green)}
+.dl.ok{background:var(--green)}
+/* Dashboard: move sections by dragging the grip */
+.dash-sec{position:relative}
+.dash-grip{position:absolute;top:var(--s4);right:0;width:24px;height:24px;padding:0;border:0;background:none;color:var(--mut);opacity:.45;cursor:grab;display:grid;place-items:center}
+.dash-grip svg{width:16px;height:16px}
+.dash-sec:hover .dash-grip,.dash-grip:focus-visible{opacity:1}
+.dash-grip:hover{background:var(--bg2);color:var(--txt)}
+.dash-hide{position:absolute;top:var(--s4);right:30px;height:24px;padding:0 8px;border:0;background:none;color:var(--mut);font:500 12px/24px var(--font);opacity:0;pointer-events:none;cursor:pointer;border-radius:6px}
+.dash-sec:hover .dash-hide,.dash-hide:focus-visible{opacity:1;pointer-events:auto}
+.dash-hide:hover{background:var(--bg2);color:var(--txt)}
+.dash-hidden{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:flex-end;align-items:center;margin:0 0 var(--s2);color:var(--mut);font-size:12px}
+.dash-sec.dragging{opacity:.4}
+.dash-sec.drop-before{box-shadow:inset 0 3px 0 var(--accent)}
+.dash-sec.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+.dash-reset{grid-column:1/-1;margin:var(--s3) 0 0;text-align:right}
+.dash-status{padding-right:32px}
+.dash-buy{color:var(--green)}
+.dash-tick{display:grid;place-items:center;color:var(--on-green)}
+.dash-tick svg{width:11px;height:11px;display:block}
+
+/* ---------- True status colours everywhere (14 Oct): yellow is yellow in every style ---------- */
+.dl.ok{background:var(--green)}.dl.low{background:var(--yellow)}.dl.out{background:var(--redf)}
+.dl{outline:1px solid var(--fill-edge);outline-offset:-1px}
+/* "Low" / "Out" words become chips: dark text on the true colour, readable on light and dark */
+.cr-st,.dash-st{border-radius:2px;padding:1px 6px 1px 4px;font-size:11px;font-weight:600;gap:3px;line-height:1.5}
+.cr-st.low,.dash-st.low{background:var(--yellow);color:var(--on-yellow)}
+.cr-st.out,.dash-st.out{background:var(--redf);color:var(--on-red)}
+.cr-st svg,.dash-st svg{width:12px;height:12px}
+.crow.low .cr-qty b,.crow.out .cr-qty b,.grid.photolist .crow.low .cr-qty b,.grid.photolist .crow.out .cr-qty b{color:var(--txt)}
+/* status bar: the number stays plain, a true-colour square says which */
+.stat.warn .n,.stat.danger .n{color:var(--txt)}
+.stat.warn::before,.stat.danger::before{content:"";width:9px;height:9px;align-self:center;background:var(--yellow);outline:1px solid var(--fill-edge);outline-offset:-1px}
+.stat.danger::before{background:var(--redf)}
+/* photo cards: badges in the true colours with dark text */
+.lowbadge{background:var(--yellow)!important;color:var(--on-yellow)!important}
+.outbadge{background:var(--redf)!important;color:var(--on-red)!important}
+/* drawer map cells */
+.dash-cgrid .cell.low,.dash-maplegend .cell.low{background:linear-gradient(to top,var(--yellow) 0 45%,transparent 45%);border-color:var(--yellow)}
+.dash-cgrid .cell.out,.dash-maplegend .cell.out{border-color:var(--redf)}
+.dash-cgrid .cell.out::before,.dash-cgrid .cell.out::after,.dash-maplegend .cell.out::before,.dash-maplegend .cell.out::after{background:var(--redf)}
+body[data-style="clean-light"] .dash-cgrid .cell.low{border-color:#a16207}
+/* notification banners */
+.pbnotif.tone-warn{border-left-color:var(--yellow)}.pbnotif.tone-bad{border-left-color:var(--redf)}
+.pbnotif .ic{color:var(--txt)!important}
+/* green as TEXT or a thin icon needs a deeper green on white (fills stay true green) */
+.dash-buy,.cr-act .crbuy,.cr-act .crbuy:hover{color:var(--green-ink)!important}
+.dash-more-btn{margin-top:var(--s2);background:none;border:1px solid var(--line);color:var(--txt);font-size:12px;padding:4px 10px}
+.dash-more-btn:hover{border-color:var(--ctl);background:var(--bg2)}
+/* rows line up: sections side by side are the same height, so their dividing lines match (14 Oct) */
+.grid.dash{align-items:stretch}
+.dash-sec{display:flex;flex-direction:column}
+.dash-status{flex-direction:row}
+.dash-sec>.dash-link,.dash-sec>.dash-more-btn{align-self:flex-start}
+.toolbar .valtick{padding:0 4px;font-size:12px;color:var(--mut);white-space:nowrap;gap:6px}
+
+/* ---------- Compartments tab: cabinets drawn like real ones (flat shades, no gradients) ---------- */
+body{--cab-front:#4a505a;--cab-top:#5d646f;--cab-side:#363b44;--cab-edge:#262a31;--drw:#eef1f4;--drw-txt:#2b313b;--drw-mut:#5b6573}
+body[data-style="clean-light"]{--cab-front:#9aa3ae;--cab-top:#b9c0c9;--cab-side:#7d8692;--cab-edge:#5b6573}
+body[data-style="hc"]{--cab-front:#5c5c5c;--cab-top:#8a8a8a;--cab-side:#3a3a3a;--cab-edge:#ffffff;--drw:#ffffff;--drw-txt:#000000;--drw-mut:#333333}
+.cab3d{position:relative;background:var(--cab-front);border:1px solid var(--cab-edge);padding:8px;margin:14px 14px 2px 0}
+.cab3d::before{content:"";position:absolute;left:-1px;top:-13px;width:calc(100% + 14px);height:12px;background:var(--cab-top);clip-path:polygon(0 100%,13px 0,100% 0,calc(100% - 13px) 100%)}
+.cab3d::after{content:"";position:absolute;right:-14px;top:-13px;width:13px;height:calc(100% + 14px);background:var(--cab-side);clip-path:polygon(0 13px,100% 0,100% calc(100% - 13px),0 100%)}
+.cabplate{background:var(--drw);color:var(--drw-txt);font:600 11px var(--mono);text-align:center;padding:2px 6px;margin:0 auto 8px;width:max-content;max-width:90%;border:1px solid var(--cab-edge);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cab3d .drawergrid{gap:4px}
+.cab3d .drawer,.cab3d .drawer.filled{position:relative;background:var(--drw);color:var(--drw-txt);border:1px solid var(--cab-edge);border-radius:2px;min-height:52px;padding:14px 5px 12px;font-size:10.5px;font-weight:500}
+.cab3d .drawer:not(.filled){color:var(--drw-mut)}
+.cab3d .drawer:hover{outline:2px solid var(--accent);outline-offset:1px}
+.cab3d .dlab{position:absolute;left:4px;top:2px;font:600 9px var(--mono);font-style:normal;color:var(--drw-mut)}
+.cab3d .dst{position:absolute;right:4px;top:4px;width:8px;height:8px;background:var(--green)}
+.cab3d .st-low .dst{background:var(--yellow)}
+.cab3d .st-out .dst{background:var(--redf)}
+.cab3d .dhandle{position:absolute;left:50%;bottom:4px;width:34%;max-width:40px;height:3px;transform:translateX(-50%);background:#8a94a3;border-radius:2px}
+.cab3d .dcount{background:var(--drw-txt)!important;color:var(--drw)!important}
+.cab3d .drawer.multi span+span{border-top-color:#8a94a3}
+.cab3d .drawergrid.vert .drawer{min-height:100px}
+.ccard{background:var(--bg2);border-radius:var(--r);box-shadow:none}
+
+/* Sidebar never moves (14 Oct): it is exactly the window's height; on short windows the tabs
+   tighten, and if they still do not fit only the tab list scrolls. The logo row stays put. */
+.sidebar{height:100vh;max-height:100vh;overflow:hidden;position:sticky;top:0}
+.sidebar .nav{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.sidebar .brand{flex:none}
+@media (max-height:900px){.navtab{padding:8px var(--s4)}}
+@media (max-height:760px){.navtab{padding:6px var(--s4);font-size:13px}.navtab svg{width:16px;height:16px}.brand{padding-bottom:var(--s3)}}
+@media (max-height:640px){.navtab{padding:4px var(--s4)}}
+/* Online & Claude: the two buttons sit on one line, same height */
+#claudeLogBtn2,#olPolicyBtn{margin-top:8px!important;height:34px;vertical-align:middle;display:inline-flex;align-items:center;gap:8px}
+#claudeLogBtn2 .cl-logo,#claudeLogBtn2 img{width:16px;height:16px}
+/* Compartments: cabinet cards share the full width; the count badge sits clear of the status square */
+.grid.compgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cab3d .drawer.multi .dst{right:22px}
+.tp-note{font-weight:400;color:var(--mut);font-size:11px}
+.cr-thumb img.autoimg,.thumb img.autoimg{object-fit:contain}
+/* Colour roles (not everything blue): blue = what you click or select; green = good / progress /
+   in stock; yellow = low; red = out or overdue; grey = everything else. */
+.progress>i,.tasks-prog i,.v4-progress i,.dash-bar i{background:var(--green)!important}
+#filterBtn .fbadge{background:var(--txt);color:var(--bg)}
+
+/* Status bar: Hide/Show is a normal small outlined button after the value, never on top of text (14 Oct) */
+.stats .stat.valstat{align-items:center}
+.stats .stat.valstat .valeye{position:static!important;opacity:1!important;order:3;margin-left:4px;padding:1px 8px;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--mut);line-height:1.5}
+.stats .stat.valstat .valeye:hover{border-color:var(--ctl);color:var(--txt)}
+/* Row buttons are always there: outlined, no fill (14 Oct) */
+.crow .cr-act{gap:4px}
+.crow .cr-act .iconbtn,.cr-act .iconbtn[data-label],.cr-act .iconbtn[data-edit],.cr-act .crbuy{opacity:1!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--mut);width:26px;height:26px}
+.crow .cr-act .iconbtn:hover,.cr-act .crbuy:hover{border-color:var(--ctl)!important;color:var(--txt)}
+.cr-act .crbuy,.cr-act .crbuy:hover{color:var(--green-ink)!important;border-color:var(--green-ink)!important}
+
+/* Dashboard panels (14 Oct): every section is its own outlined panel with room around it */
+.grid.dash{gap:16px}
+.grid.dash>.dash-sec{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--bg);min-width:0;overflow:hidden}
+.grid.dash>.dash-sec.dash-full{grid-column:1/-1!important}
+.dash-grip{top:12px;right:10px}
+.dash-hide{top:12px;right:38px}
+.dash-sec h2{padding-right:28px}
+.grid.dash>.dash-sec:not(.dash-status)>h2{padding-right:92px}   /* room for Hide + grip */
+.dash-status{padding:16px 40px 16px 18px!important}
+.dash-prow{grid-template-columns:minmax(0,1fr) minmax(60px,120px) auto}
+.dash-prow>b{min-width:0;overflow-wrap:anywhere}
+.dash-list li>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
+.dash-t td{overflow-wrap:anywhere}
+.dash-tablewrap{max-width:100%}
+.dash-sec.drop-before{box-shadow:inset 0 3px 0 var(--accent)}
+.dash-sec.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+.dash-reset{margin:0}
+
+/* Comfortable tabs a bit bigger (14 Oct, second ask). Short windows still tighten, but less. */
+body:not([data-density="compact"]) .navtab{padding:11px var(--s4);font-size:15px;gap:12px}
+body:not([data-density="compact"]) .navtab svg{width:19px;height:19px}
+@media (max-height:900px){body:not([data-density="compact"]) .navtab{padding:9px var(--s4);font-size:15px}}
+@media (max-height:760px){body:not([data-density="compact"]) .navtab{padding:7px var(--s4);font-size:14px}body:not([data-density="compact"]) .navtab svg{width:18px;height:18px}}
+@media (max-height:640px){body:not([data-density="compact"]) .navtab{padding:5px var(--s4)}}
+
+/* Greeting size (14 Oct): a bit bigger in both, Comfortable larger than Compact.
+   Overrides the old Compact rule in base.css (28px) that made Compact the bigger one. */
+h1#greeting{font-size:26px}
+body[data-density="compact"] h1#greeting{font-size:22px}
+.sub,#subhead{font-size:14px}
+body[data-density="compact"] .sub,body[data-density="compact"] #subhead{font-size:13px}
+/* Compact is always the smaller of the two (the old Compact rules made some things bigger). */
+body[data-density="compact"] .stats{margin-bottom:10px;padding-bottom:10px}
+body[data-density="compact"] .stat{padding:0}
+body[data-density="compact"] .stat .n,body[data-density="compact"] .stat .l{font-size:12.5px}
+body[data-density="compact"] button{padding:5px 10px;font-size:12.5px}
+body[data-density="compact"] .sidebar{padding:12px 0}
+body[data-density="compact"] .grid.dash{gap:12px}
+body[data-density="compact"] .grid.dash>.dash-sec{padding:12px 14px}
+.dash-grip{user-select:none}
+.dash-draghead{cursor:grab}
+/* Compact: smaller than Comfortable, but not too small (14 Oct) */
+body[data-density="compact"] h1#greeting{font-size:23px}
+body[data-density="compact"] .navtab{padding:7px var(--s4);font-size:14px;gap:10px}
+body[data-density="compact"] .navtab svg{width:17px;height:17px}
+body[data-density="compact"] button{padding:6px 11px;font-size:13px}
+body[data-density="compact"] .stat .n,body[data-density="compact"] .stat .l{font-size:13px}
+body.dash-moving{cursor:grabbing;user-select:none}
+.dash-sec.dragging{opacity:.5}
+.wn-canvas{background:#1a1e25;border:1px solid var(--line)}
+/* Order cards (14 Oct): Track is an outlined button; "In inventory" gets its own line so nothing squeezes */
+.ocard .ofoot{flex-wrap:wrap}
+.ocard .ofoot .trackbtn{background:transparent!important;color:var(--txt)!important;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.ocard .ofoot .trackbtn:hover{border-color:var(--ctl)}
+.ocard .ofoot .status.arrived{flex:1 1 100%;order:-1;height:30px;min-height:30px;background:transparent;border:1px solid var(--green-ink);color:var(--green-ink)}
+.ocard .ofoot>a{min-width:0}
+.ocard .ofoot [data-arr]{flex:1}
+.ocard:hover{transform:none;box-shadow:none}
+.ocard.arrived{opacity:1}
+
+/* Shapes: a mix (14 Oct). Buttons, inputs, panels and pop-ups are rounded like the original
+   Parts Bin; tables, list rows and drawer cells stay square so they line up. The assistant keeps its
+   original fully rounded look. */
+:root{--r:8px}
+.modal,.filtpop,.pbnotif,.toast,.dash-tip{border-radius:12px}
+.grid.dash>.dash-sec{border-radius:12px}
+.card,.pcard,.ocard,.ccard{border-radius:12px}
+.chip,.dash-tag{border-radius:6px}
+.cr-st,.dash-st,.lowbadge,.outbadge{border-radius:5px}
+.stylerow{border-radius:8px;padding:8px 10px}
+.dash-more-btn,.stats .stat.valstat .valeye{border-radius:8px}
+.cab3d{border-radius:6px}
+.cab3d .drawer,.cab3d .drawer.filled{border-radius:4px}
+.cabplate{border-radius:4px}
+/* square on purpose */
+.crow,.grid.compactlist .crow,.dash-t td,.dash-t th,.dash-cgrid .cell{border-radius:0}
+
+/* Bigger sidebar (14 Oct, third ask): wider, larger buttons. Short windows still tighten so nothing moves. */
+.sidebar{width:260px}
+body:not([data-density="compact"]) .navtab{padding:12px var(--s4);font-size:16px;gap:13px}
+body:not([data-density="compact"]) .navtab svg{width:20px;height:20px}
+.brand .logo,.brand .logo img{width:36px;height:36px}
+.brand .bname{font-size:17px}
+.brand .bsub{font-size:12px}
+@media (max-height:900px){body:not([data-density="compact"]) .navtab{padding:9px var(--s4);font-size:16px}}
+@media (max-height:780px){body:not([data-density="compact"]) .navtab{padding:7px var(--s4);font-size:15px}body:not([data-density="compact"]) .navtab svg{width:19px;height:19px}}
+@media (max-height:660px){body:not([data-density="compact"]) .navtab{padding:5px var(--s4);font-size:14px}}
+body[data-density="compact"] .navtab{padding:8px var(--s4);font-size:14.5px}
+/* Dashboard greeting bigger */
+body.on-dash h1#greeting{font-size:30px}
+body.on-dash[data-density="compact"] h1#greeting{font-size:26px}
+
+/* Update pop-up film (flat, 14 Oct) */
+.upd-film.uf2{position:relative;overflow:hidden;background:#1a1e25;min-height:400px;padding:0;isolation:isolate}
+.uf2-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2;pointer-events:none}
+.uf2-center img{opacity:0;animation:uf2In .6s ease .1s both}
+.uf2-ver{display:flex;font:600 64px/1 var(--f-head);color:#ffffff;letter-spacing:0}
+.uf2-ver span{display:inline-block;opacity:0;transform:translateY(28px);animation:uf2Up .55s cubic-bezier(.2,.8,.3,1.15) both}
+.uf2-sub{font:600 13px var(--font);color:#a2abb8;opacity:0;animation:uf2In .6s ease 1s both}
+.uf2-orbit{position:absolute;left:50%;top:50%;width:0;height:0;transform:scaleY(.62);z-index:1}
+.uf2-ring{position:absolute;animation:uf2Spin 40s linear infinite}
+.uf2-ring span{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--a)) translateY(-205px)}
+.uf2-ring span b{position:absolute;left:-26px;top:-20px;width:52px;display:block;opacity:0;animation:uf2Up2 .6s ease 1.1s both,uf2Upright 40s linear infinite}
+.uf2-ring span svg{width:100%;height:auto;display:block;border-radius:4px}
+@keyframes uf2In{from{opacity:0}to{opacity:1}}
+@keyframes uf2Up{to{opacity:1;transform:none}}
+@keyframes uf2Up2{from{opacity:0}to{opacity:1}}
+@keyframes uf2Spin{to{transform:rotate(360deg)}}
+@keyframes uf2Upright{from{transform:rotate(calc(-1 * var(--a))) scaleY(1.613)}to{transform:rotate(calc(-1 * var(--a) - 360deg)) scaleY(1.613)}}
+@media (prefers-reduced-motion:reduce){.uf2 *{animation:none!important;opacity:1!important;transform:none}.uf2-ring span b{transform:rotate(calc(-1 * var(--a))) scaleY(1.613)!important}.uf2-ring span{transform:rotate(var(--a)) translateY(-205px)!important}}
+
+/* Where is it? (44-finder.js) */
+.minimap{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.mm-name{font-size:12px;font-weight:600;color:var(--mut)}
+.mm-grid{display:grid;gap:2px}
+.mm-cell{width:18px;height:12px;border:1px solid var(--line);border-radius:2px;display:block}
+.mm-cell.full{background:var(--cell-ok);border-color:var(--cell-ok)}
+.mm-cell.here{background:var(--accent);border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.findbar{display:none;align-items:center;gap:var(--s4);padding:12px 16px;margin-bottom:var(--s3);border:1px solid var(--accent);border-radius:12px;background:var(--bg2)}
+.findbar .fb-text{flex:1;min-width:0}
+.findbar .minimap{margin:0}
+.pb-found{outline:3px solid var(--accent)!important;outline-offset:2px;animation:pbFound 1s ease-in-out 3}
+@keyframes pbFound{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.pb-found{animation:none}}
+.grid.compactlist .cr-loc{cursor:pointer}
+.grid.compactlist .cr-loc:hover{color:var(--accent2);text-decoration:underline}
+
+/* More room for photos in "List with photos" (14 Oct) */
+.grid.photolist .crow{grid-template-columns:72px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 150px;min-height:64px;padding:6px 8px}
+@media (max-width:1180px){.grid.photolist .crow{grid-template-columns:72px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 150px}}
+@media (max-width:1020px){.grid.photolist .crow{grid-template-columns:72px 76px minmax(0,1fr) 100px 116px 150px}}
+@media (max-width:880px){.grid.photolist .crow{grid-template-columns:72px 76px minmax(0,1fr) 116px 150px}}
+@media (max-width:760px){.grid.photolist .crow{grid-template-columns:72px minmax(0,1fr) 116px 150px}}
+.grid.photolist .crow .cr-thumb{width:64px;height:48px;border-radius:6px}
+.thumbpeek{width:320px;border-radius:12px}
+.thumbpeek img{border-radius:8px}
+/* Status bar a bit larger */
+.stats .stat .n{font-size:15px}
+.stats .stat .l{font-size:14px}
+body[data-density="compact"] .stats .stat .n,body[data-density="compact"] .stats .stat .l{font-size:13.5px}
+/* No shouty capital-letter labels anywhere (sentence case reads calmer) */
+.stat .l,.sr-kicker,.sr-label,.psectitle,.cal-dow,.cal-sec,.calc-seplabel,.upd-eyebrow,.set-navgroup,.ai-cmdmenu-h,.densitypick .dp-stat i,.crow.crhead>span{text-transform:none!important;letter-spacing:0!important}
+.sr-kicker{font-size:13px}
+.sr-label{font-size:12px;font-weight:600;color:var(--mut)}
+/* Today: events show their time; tasks start at the left, next to their tick (14 Oct) */
+.dash-list li>.dash-time:empty{display:none}
+
+/* Speed (14 Oct 2026): rows and cards off screen are not laid out until scrolled near. */
+#grid.compactlist > .crow:not(.crhead){content-visibility:auto;contain-intrinsic-size:auto 52px}
+#grid > .card{content-visibility:auto;contain-intrinsic-size:auto 260px}
+
+/* ---------- UI fix round (16 Oct 2026) ---------- */
+/* 1. Wider sidebar */
+.sidebar{width:300px}
+/* 2. Selected tab marker: 4 px instead of 2 (shows as 3-4 screen px at 100-125% Windows scaling), still a thin line */
+.navtab{border-left-width:4px}
+/* 3. Bigger list photos, the whole photo shown (no cropping) */
+.grid.photolist .crow{grid-template-columns:108px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 150px;min-height:92px}
+@media (max-width:1180px){.grid.photolist .crow{grid-template-columns:108px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 150px}}
+@media (max-width:1020px){.grid.photolist .crow{grid-template-columns:108px 76px minmax(0,1fr) 100px 116px 150px}}
+@media (max-width:880px){.grid.photolist .crow{grid-template-columns:108px 76px minmax(0,1fr) 116px 150px}}
+@media (max-width:760px){.grid.photolist .crow{grid-template-columns:108px minmax(0,1fr) 116px 150px}}
+.grid.photolist .crow .cr-thumb{width:100px;height:76px;border-radius:6px;background:var(--bg2)}
+.grid.photolist .crow .cr-thumb img{object-fit:contain!important;object-position:center!important;transform:none!important}
+.grid.photolist .crow .cr-thumb svg{width:24px;height:24px}
+#grid.photolist > .crow:not(.crhead){contain-intrinsic-size:auto 92px}
+/* 4. Inventory value: label, then the value (or ••••), then a small Show/Hide toggle with an eye */
+.stats .stat.valstat{gap:8px}
+.stats .stat.valstat .l{order:1}
+.stats .stat.valstat .n{order:2;font-weight:600}
+.stats .stat.valstat.hidden-val .n{font-size:0!important;background:none;color:var(--txt);filter:none}
+.stats .stat.valstat.hidden-val .n::after{content:"\2022\2022\2022\2022";font-size:15px;letter-spacing:2px;color:var(--mut)}
+body[data-density="compact"] .stats .stat.valstat.hidden-val .n::after{font-size:13.5px}
+.stats .stat.valstat .valeye{display:inline-flex;align-items:center;gap:5px;margin-left:2px;padding:2px 9px 2px 7px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);line-height:1.4;cursor:pointer}
+.stats .stat.valstat .valeye::before{content:"";width:14px;height:14px;background:currentColor;
+  -webkit-mask:var(--pb-eye) center/contain no-repeat;mask:var(--pb-eye) center/contain no-repeat}
+.stats .stat.valstat .valeye{--pb-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E")}
+.stats .stat.valstat.hidden-val .valeye{--pb-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.stats .stat.valstat .valeye:hover{border-color:var(--ctl);color:var(--txt);background:var(--bg2)}
+/* 5. Dashboard: sections as tall as their content, the next one moves up into the space (47-dashfit.js) */
+.grid.dash.pbfit{grid-auto-rows:4px;row-gap:0;align-items:start;grid-auto-flow:row dense}
+.grid.dash.pbfit>.dash-sec,.grid.dash.pbfit>.dash-reset{align-self:start}
+/* 6. AI button stays blue, its icon is white */
+.ai-fab{color:#fff!important}
+.ai-fab svg{stroke:#fff}
+/* 7. Found part stays lit until Done or Esc (45-findpin.js) */
+.pb-pinned{outline:3px solid var(--accent)!important;outline-offset:2px;box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent)!important;position:relative;z-index:2;animation:none!important}
+.crow.pb-pinned{background:color-mix(in srgb,var(--accent) 12%,var(--bg))!important}
+.pb-pinbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;max-width:min(680px,calc(100vw - 32px));padding:10px 10px 10px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--bg);color:var(--txt);box-shadow:var(--shadow,0 6px 24px rgba(0,0,0,.35));font-size:14px}
+.pb-pinbar>svg{width:18px;height:18px;color:var(--accent);flex:none}
+.pb-pinbar .pp-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.pb-pinbar .pp-done{flex:none;display:inline-flex;align-items:center;gap:6px}
+.pb-pinbar .pp-done svg{width:15px;height:15px}
+/* Camera tips while aiming (46-camera.js) */
+.scanwrap{position:relative}
+.scanhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 24px);padding:7px 14px;border-radius:999px;background:rgba(10,14,20,.82);color:#fff;font-size:15px;font-weight:600;text-align:center;opacity:0;transition:opacity .15s;pointer-events:none}
+.scanhint.on{opacity:1}
+.drawer.pb-pinned::after,.cell.pb-pinned::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 26%,transparent);pointer-events:none;border-radius:inherit}
+.drawer.pb-pinned{outline-width:4px!important}
+
+/* ---------- Round 2 (16 Oct 2026) ---------- */
+/* List photos: between the old small and the too-big ones; still the whole photo */
+.grid.photolist .crow{grid-template-columns:88px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 182px;min-height:72px}
+@media (max-width:1180px){.grid.photolist .crow{grid-template-columns:88px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 182px}}
+@media (max-width:1020px){.grid.photolist .crow{grid-template-columns:88px 76px minmax(0,1fr) 100px 116px 182px}}
+@media (max-width:880px){.grid.photolist .crow{grid-template-columns:88px 76px minmax(0,1fr) 116px 182px}}
+@media (max-width:760px){.grid.photolist .crow{grid-template-columns:88px minmax(0,1fr) 116px 182px}}
+.grid.photolist .crow .cr-thumb{width:80px;height:60px}
+#grid.photolist > .crow:not(.crhead){contain-intrinsic-size:auto 72px}
+/* Compact list: room for the Find component button */
+.crow{grid-template-columns:20px 76px minmax(0,1.5fr) 100px minmax(150px,1fr) 66px 116px 182px}
+@media (max-width:1180px){.crow{grid-template-columns:20px 76px minmax(0,1.5fr) 100px minmax(140px,1fr) 116px 182px}}
+@media (max-width:1020px){.crow{grid-template-columns:20px 76px minmax(0,1fr) 100px 116px 182px}}
+@media (max-width:880px){.crow{grid-template-columns:20px 76px minmax(0,1fr) 116px 182px}}
+@media (max-width:760px){.crow{grid-template-columns:20px minmax(0,1fr) 116px 182px}}
+/* Header labels sit exactly over their column's values: Qty and Price right-aligned like the numbers */
+.crow.crhead .cr-qty{display:flex;justify-content:flex-end}
+/* Dashboard stock value: same as the status bar (•••• + eye pill), no empty box */
+.dash-val{font-weight:600}
+.dash-meta .valeye{display:inline-flex;align-items:center;gap:5px;margin-left:4px;padding:1px 9px 1px 7px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);line-height:1.4;cursor:pointer;vertical-align:baseline}
+.dash-meta .valeye:hover{border-color:var(--ctl);color:var(--txt);background:var(--bg2)}
+.dash-meta .valeye::before{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:var(--pb-eye) center/contain no-repeat;mask:var(--pb-eye) center/contain no-repeat}
+.dash-meta .valeye{--pb-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E")}
+.dash-meta .valeye.is-hidden{--pb-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+/* Run-out countdown bar */
+.dash-count{display:inline-block;width:90px;height:6px;border-radius:3px;background:var(--bg3);vertical-align:middle;overflow:hidden;margin-left:4px}
+.dash-count i{display:block;height:100%;background:var(--green)}
+.dash-countn{font-size:12px;color:var(--mut)}
+
+/* Settings > Dashboard */
+.dset{display:flex;flex-direction:column;gap:10px}
+.dset{gap:4px}
+.dset-global{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:6px}
+/* one line per section: name | switch | size | width | rows, with one heading row above */
+.dset-row{display:grid;grid-template-columns:minmax(110px,1fr) 44px 180px 130px 62px;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.dset-head{border:0;background:none;padding:0 12px;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.dset-row.off{opacity:.62}
+.dset-name{display:flex;flex-direction:column;gap:0;min-width:0}
+.dset-name b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dset-name span{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dset-global .dset-name{flex:1 1 160px}
+.dset-global .dset-name span{white-space:normal}
+.dset-opt{display:flex;align-items:center;min-width:0}
+.dset-seg{gap:2px;flex-wrap:nowrap}
+.dset .dset-seg .segbtn{flex:0 0 auto;padding:3px 8px;font-size:12px;border-radius:6px;white-space:nowrap;min-height:0;line-height:18px}
+.dset-show{padding:0;white-space:nowrap}
+.dset .dset-opt select{min-width:0;width:100%;padding:3px 20px 3px 8px;font-size:12px;height:auto}
+@media (max-width:720px){.dset-row{grid-template-columns:1fr auto;}.dset-head{display:none}.dset-row .dset-opt{grid-column:1/-1}}
+.dset-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+/* Dashboard width/size choices */
+.grid.dash>.dash-sec.dash-half{grid-column:span 1!important}
+.grid.dash[data-dscale="small"]{zoom:.88}
+.grid.dash[data-dscale="large"]{zoom:1.15}
+.grid.dash>.dash-sec[data-ssize="small"]{zoom:.85}
+.grid.dash>.dash-sec[data-ssize="large"]{zoom:1.2}
+/* Blue "info" banners (new-day summary) and their buttons */
+.pbnotif.tone-info{border-color:var(--accent);border-left-color:var(--accent)}
+.pbnotif.tone-info .ic{color:var(--accent)!important}
+.pbnacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pbnact{padding:5px 10px;font:600 12px var(--font);border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#0b1220;cursor:pointer}
+.pbnact+.pbnact{background:none;color:var(--accent)}
+.pbnact:hover{filter:brightness(1.1)}
+/* The window must not slide (17 Oct 2026): a touchpad swipe made the whole app bounce left/right/up/down
+   (elastic overscroll and swipe-to-go-back). No bounce anywhere, and the page itself never scrolls sideways.
+   On html only (18 Oct): it was on every element (*), and every box with overflow hidden/auto (Dashboard
+   sections, tables, rows) then swallowed the mouse wheel and touchpad scroll, so the page got "stuck"
+   whenever the pointer was over one. The window's own bounce and swipe-back come from the root scroller,
+   so html alone still stops the sliding; inner lists chain up to it and stop there. */
+html{overscroll-behavior:none;overflow-x:hidden}   /* overflow-x on html only: on body too, body becomes its own scroll box and the page stops scrolling */
+/* Event colours */
+.cal-ev{border-left-color:var(--evc,var(--accent))}
+.cal-ev .cal-ev-time{color:var(--evc,var(--accent2))}
+.cal-swatches,.cal-swrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cal-swrow{padding:6px 10px 8px}
+.cal-swlab{font-size:12px;color:var(--mut);margin-right:2px}
+.cal-sw{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent;background:var(--sw);cursor:pointer;box-shadow:inset 0 0 0 2px var(--bg2)}
+.cal-sw:hover{transform:scale(1.1)}
+.cal-sw.on{border-color:var(--txt)}
+.dash-evic{display:inline-flex;color:var(--accent)}
+.dash-evic svg{width:16px;height:16px}
+/* Click a task's text to edit it */
+.task-edit{cursor:text;border-radius:4px}
+.task-edit:hover{background:var(--bg2)}
+.task-editin{width:100%;font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--accent);background:var(--bg);color:var(--txt)}
+/* Repeat box in the calendar's add row: same look as the time and note boxes next to it (was a white browser box) */
+#calEvRepeat{flex-shrink:0;width:118px;background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:9px 8px;border-radius:10px;font-size:13px;font-family:inherit;color-scheme:dark;cursor:pointer}
+#calEvRepeat:focus{outline:none;border-color:var(--accent)}
+#calEvRepeat option{background:var(--bg2);color:var(--txt)}
+body.lighttheme #calEvRepeat{color-scheme:light}
+/* Note gets its own full line (it was squeezed to a few letters); time, repeat and Add sit under it */
+.cal-add-row{flex-wrap:wrap}
+#calEvNote{flex:1 1 100%;order:-1;border-radius:10px}
+#calEvAdd{margin-left:auto}

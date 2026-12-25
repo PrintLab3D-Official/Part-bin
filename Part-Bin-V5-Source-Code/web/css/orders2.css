@@ -1,0 +1,100 @@
+/* Orders tab cards, Nov 2026: flat, calm, nothing wraps. Loaded after clean.css. */
+.ocard{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;transition:none;min-width:0}
+.ocard:hover{transform:none;box-shadow:none;border-color:var(--ctl)}
+.ocard.arrived{opacity:1}
+.ocard .othumb{height:120px;background:var(--bg3);border-bottom:1px solid var(--line)}
+.ocard .othumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ocard .obody{padding:12px;gap:6px;min-width:0}
+.ocard .cname{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-width:0}
+.ocard .ostat{font-size:12.5px;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .ostat.ok{color:var(--green-ink)}
+.ocard .ostat.warn{color:var(--amber)}
+.ocard .ostat.bad{color:var(--red)}
+.ocard .ofacts{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .olines{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px;border-top:1px solid var(--line);padding-top:8px}
+.ocard .oline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--txt);min-width:0}
+.ocard .oline .oln{flex:1 1 auto;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .oline b{flex:0 0 36px;width:36px;text-align:right;font-weight:500;color:var(--mut);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ocard .oline.more{background:none;border:0;padding:2px 0;font:inherit;font-size:12.5px;color:var(--accent);text-align:left;cursor:pointer;justify-content:flex-start;align-self:flex-start}
+.ocard .oline.more:hover{text-decoration:underline}
+.ocard .ofoot{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin-top:auto;padding-top:0}
+.ocard .ofoot>a.otrack{flex:1 1 0;min-width:0;text-decoration:none;display:block}
+.ocard .ofoot .buybtn.trackbtn,.ocard .ofoot [data-arr],.ocard .ofoot .status.arrived{height:36px;min-height:36px;box-sizing:border-box;font-size:13px;font-weight:600;border-radius:var(--r);gap:6px;white-space:nowrap;padding:0 10px}
+.ocard .ofoot .buybtn.trackbtn{width:100%;display:flex;align-items:center;justify-content:center;background:transparent!important;color:var(--txt)!important;border:1px solid var(--ctl)}
+.ocard .ofoot .buybtn.trackbtn:hover{border-color:var(--accent);filter:none}
+.ocard .ofoot .buybtn.trackbtn svg{width:14px;height:14px}
+.ocard .ofoot [data-arr]{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center}
+.ocard .ofoot [data-arr] svg{width:14px;height:14px}
+.ocard .ofoot .status.arrived{flex:1 1 0;order:0;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--green-ink);color:var(--green-ink)}
+.ocard .ofoot .status.arrived svg{width:14px;height:14px}
+.ocard .ofoot .iconbtn{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.ocard .ofoot .iconbtn svg{width:16px;height:16px}
+body[data-style="hc"] .ocard .ofoot .buybtn.trackbtn{border-color:var(--txt)}
+/* the orders grid shares #grid with the list views: give the cards their own gap and column width */
+#grid:has(>.ocard){gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:stretch}
+.ocard .ofoot .status.arrived{min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.ocard .ofoot .buybtn.trackbtn{padding:0 6px}
+/* equal-width Track and Arrived: grid, not flex */
+.ocard .ofoot{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px}
+.ocard .ofoot:has(>.otrack){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px 36px}
+.ocard .ofoot>*{min-width:0;width:auto}
+.ocard .ofoot .iconbtn{width:36px}
+/* narrow windows: wider cards, buttons never shrink below their label */
+#grid:has(>.ocard){grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ocard .ofoot{grid-template-columns:minmax(max-content,1fr) 36px 36px}
+.ocard .ofoot:has(>.otrack){grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr) 36px 36px}
+.ocard .ofoot>.otrack,.ocard .ofoot>[data-arr],.ocard .ofoot>.status.arrived{min-width:max-content;overflow:visible;text-overflow:clip}
+.ocard .ofoot .buybtn.trackbtn{min-width:max-content}
+.ocard .ofoot .iconbtn{flex:none}
+
+/* Labels (21 Nov): the labels fill one page, then a new page starts; never one label per page */
+@media print{
+  body.printing>#printArea.pa-sheet{display:block!important;padding:0!important}
+  #printArea.pa-sheet .pa-pg{padding:8mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-content:start;break-after:page;page-break-after:always}
+  #printArea.pa-sheet .pa-pg:last-child{break-after:auto;page-break-after:auto}
+  #printArea.pa-sm.pa-sheet .pa-pg{grid-template-columns:1fr 1fr 1fr}
+  #printArea.pa-xs.pa-sheet .pa-pg{grid-template-columns:repeat(4,1fr);gap:3mm}
+  #printArea.pa-lg.pa-sheet .pa-pg{grid-template-columns:1fr}
+}
+/* notices top right, calendar smaller, Changes link on the date line (21 Nov) */
+#pbNotifyStack.pbnstack{top:92px!important;bottom:auto!important;right:16px!important;left:auto!important;flex-direction:column!important;align-items:flex-end!important;width:340px;max-width:calc(100vw - 32px)}
+.tasks-panel{width:340px}
+.tasks-panel.big{top:40px;bottom:40px;left:60px;right:60px}
+.tasks-panel.big .cal-title{font-size:20px}
+body.on-dash #subhead{display:inline-block;vertical-align:baseline;font-size:14px;line-height:20px}
+body.on-dash .d2-links{display:inline-block!important;vertical-align:baseline;margin-left:10px;font-size:14px;line-height:20px}
+body.on-dash .d2-links button{font-size:14px;line-height:20px;display:inline;vertical-align:baseline}
+/* AI waiting drawings: calmer, quieter colour, nothing flips */
+.ai-think-logo .pb-art{width:26px;height:26px;color:var(--mut)}
+.pb-art .food{animation:none;fill-opacity:.25}
+.pb-art .bb{animation-duration:2.4s}
+.pb-art .rays,.pb-art .st1,.pb-art .st2{animation-duration:2.4s}
+.pb-art .spoon{animation-duration:2s}
+body.on-dash .d2-links button{height:20px!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important;display:inline!important}
+body.on-dash .d2-links{height:20px;margin-top:0}
+body.on-dash #subhead,body.on-dash .d2-links{vertical-align:top!important;margin-top:0!important}
+body.on-dash .d2-links button{vertical-align:top!important}
+body.on-dash #subhead,body.on-dash .d2-links,body.on-dash .d2-links button{display:inline!important;vertical-align:baseline!important;height:auto!important;line-height:20px!important;margin-top:0!important}
+
+/* waiting drawings: stop the old folding spin of the base style; oven door opens, spoon stirs the pot */
+.ai-think-logo svg.pb-art{animation:none!important;transform:none!important;width:26px;height:26px}
+.pb-art .loaf{animation:none;fill-opacity:.4}
+.pb-art .dd{fill:var(--bg2);stroke:currentColor}
+.pb-art .door{transform-box:view-box;transform-origin:16px 23.5px;animation:pbDoor 3.2s ease-in-out infinite}
+@keyframes pbDoor{0%,18%{transform:scaleY(1)}34%,66%{transform:scaleY(.14)}82%,100%{transform:scaleY(1)}}
+.pb-art .spoon{transform-box:view-box;transform-origin:16px 3px;animation:pbStir 1.6s ease-in-out infinite}
+@keyframes pbStir{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.pb-art .swirl{stroke-dasharray:6 4;animation:pbSwirl 1.6s linear infinite}
+@keyframes pbSwirl{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.pb-art .door,.pb-art .spoon,.pb-art .swirl{animation:none!important}}
+.ai-think-logo svg.pb-art{filter:none!important}
+
+.pb-warn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--yellow,#facc15);border-radius:8px;color:var(--txt)}
+.pb-warn svg{flex:none;color:var(--yellow,#facc15);margin-top:1px}
+/* Settings > Sidebar tabs > group editor: dark controls that fit */
+#navGroupEd{max-width:100%;overflow:hidden}
+#navGroupEd select{background:var(--bg3);color:var(--txt);border:1px solid var(--line);border-radius:6px;height:30px;width:120px;max-width:120px;flex:none;padding:0 6px;font:inherit;font-size:13px;color-scheme:dark}
+#navGroupEd .ng button{height:30px;min-height:0;padding:0 10px;font-size:12.5px;white-space:nowrap;flex:none}
+#navGroupEd .ng-h input{height:34px}
+#navGroupEd .ng-t{gap:6px}
+:root[data-theme="light"] #navGroupEd select{color-scheme:light}

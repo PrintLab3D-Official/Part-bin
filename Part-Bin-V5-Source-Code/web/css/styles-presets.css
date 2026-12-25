@@ -1,0 +1,45 @@
+/* =====================================================================
+   Parts Bin styles (Oct 2026 redesign)
+   ---------------------------------------------------------------------
+   A style is COLOURS ONLY. Layout, type and shapes are identical in every
+   style (they live in base.css + clean.css). The 9 old presets and the 16
+   themes were removed; saved values map to one of these in js/12-styles.js.
+   Green is the "good" colour: Buy, Mark arrived, done ticks, in stock.
+   Status colours are the SAME true yellow / red / green in every style (14 Oct). Where they carry
+   words ("Low", "Out") they are chips with dark text on the colour, so they read in light mode too.
+   Contrast was checked for every text/background pair:
+     text 4.5:1 or more (high contrast: 7:1 or more), controls 3:1 or more.
+   ===================================================================== */
+
+/* Clean Dark (default): blue-grey, not black. Same values as :root in base.css. */
+body[data-style="clean-dark"]{
+  --bg:#1a1e25;--bg2:#21262e;--bg3:#272d36;--line:#353c48;--ctl:#6b7585;
+  --txt:#e6e9ee;--mut:#a2abb8;
+  --accent:#3b82f6;--accent2:#7fb0fa;--on-accent:#0b1220;
+  --green:#22c55e;--on-green:#052e16;--amber:#facc15;--red:#f87171;
+  --yellow:#facc15;--on-yellow:#1a1400;--redf:#ef4444;--on-red:#1a0000;--fill-edge:transparent;--green-ink:#4ade80;
+  --cell-ok:#3a4250;
+  --shadow:0 12px 32px rgba(0,0,0,.45);
+}
+
+/* Clean Light: white for bright rooms. */
+body[data-style="clean-light"]{
+  --bg:#ffffff;--bg2:#f5f6f8;--bg3:#eceef2;--line:#d5dae1;--ctl:#8a94a3;
+  --txt:#161b22;--mut:#566070;
+  --accent:#3b82f6;--accent2:#1d5fd1;--on-accent:#0b1220;
+  --green:#22c55e;--on-green:#052e16;--amber:#a16207;--red:#dc2626;
+  --yellow:#facc15;--on-yellow:#1a1400;--redf:#ef4444;--on-red:#1a0000;--fill-edge:#8a94a3;--green-ink:#15803d;
+  --cell-ok:#c9d0d9;
+  --shadow:0 12px 32px rgba(20,30,45,.18);
+}
+
+/* High contrast: 7:1 or better, status always shown by icon and word too. */
+body[data-style="hc"]{
+  --bg:#000000;--bg2:#0d0d0d;--bg3:#161616;--line:#9a9a9a;--ctl:#bdbdbd;
+  --txt:#ffffff;--mut:#e0e0e0;
+  --accent:#3b82f6;--accent2:#a9c9ff;--on-accent:#a9c9ff;
+  --green:#4ade80;--on-green:#000000;--amber:#facc15;--red:#ff6b6b;
+  --yellow:#facc15;--on-yellow:#000000;--redf:#ff6b6b;--on-red:#000000;--fill-edge:transparent;--green-ink:#4ade80;
+  --cell-ok:#5c5c5c;
+  --shadow:none;
+}

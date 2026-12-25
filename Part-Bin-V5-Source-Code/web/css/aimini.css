@@ -1,0 +1,149 @@
+/* Assistant: right side panel, or full screen with the chat list. Flat. */
+
+/* the corner button is the only entry point */
+#aiNav,body[data-aipos] #aiNav,#aiSideBtn,#aiInfoOverlay,.pb-ai-hidden,.ai-side-head .ai-newchat{display:none !important}
+#aiFab,body[data-aipos] #aiFab{display:flex !important;position:fixed;right:20px;bottom:20px;left:auto;z-index:45;width:56px;height:56px;border-radius:50%;
+  align-items:center;justify-content:center;padding:0;border:0;color:#fff !important;background:#3b82f6 !important;background-image:none !important;
+  animation:none !important;transform:none !important;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:background-color .15s}
+#aiFab:hover{background:#2f6fe0 !important;transform:none !important}
+#aiFab:focus,#aiFab:focus-visible{outline:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#aiFab svg{width:27px;height:27px}
+body.ai-open #aiFab{display:none !important}
+body.ai-open #pbNotifyStack{right:444px !important}
+body.ai-full #pbNotifyStack{right:24px !important;z-index:80}
+body:not(.on-dash) .main{padding-bottom:84px !important}
+.main{transition:margin-right .2s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:1100px){ body.ai-open:not(.ai-full) .main{margin-right:420px} }
+
+/* panel frame + slide (transform only) */
+.ai-panel,.ai-panel.docked{inset:0 0 0 auto;width:420px !important;max-width:calc(100vw - 260px);height:auto;
+  background:var(--bg2);border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;
+  z-index:60;flex-direction:column;overflow:hidden}
+.ai-panel.show,.ai-panel.docked.show{display:flex;animation:pbAiIn .2s cubic-bezier(.2,.7,.2,1) both}
+.ai-panel.show.closing,.ai-panel.docked.show.closing{animation:pbAiOut .18s cubic-bezier(.4,0,1,1) both}
+@keyframes pbAiIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pbAiOut{from{transform:none}to{transform:translateX(100%)}}
+.ai-panel.pb-full,.ai-panel.docked.pb-full{inset:0;width:100% !important;max-width:none;border-left:0;flex-direction:row;z-index:70}
+.ai-panel.pb-full.show{animation:pbAiFade .2s ease both}
+.ai-panel.pb-full.show.closing{animation:pbAiFadeOut .16s ease both}
+@keyframes pbAiFade{from{opacity:0}to{opacity:1}}
+@keyframes pbAiFadeOut{from{opacity:1}to{opacity:0}}
+.ai-dock,#aiPanelDock,.ai-resizer,.ai-panel.docked .ai-resizer,.ai-mobback,#aiMobBack{display:none !important}
+.ai-main{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+
+/* chat list: slide-over inside the side panel, a fixed column in full screen */
+.ai-side,.ai-panel.docked .ai-side{display:flex;position:absolute;left:0;right:0;top:53px;bottom:0;width:auto;z-index:4;background:var(--bg2);
+  border:0;padding:10px;opacity:0;visibility:hidden;transform:translateX(-16px);transition:opacity .18s ease,transform .2s cubic-bezier(.2,.7,.2,1),visibility 0s .2s}
+.ai-panel.showlist .ai-side{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .2s cubic-bezier(.2,.7,.2,1)}
+.ai-side-head{display:none}
+.ai-panel.pb-full .ai-side,.ai-panel.docked.pb-full .ai-side{position:static;width:272px;flex-shrink:0;opacity:1;visibility:visible;transform:none;border-right:1px solid var(--line);padding:14px 12px}
+.ai-panel.pb-full .ai-side-head{display:flex;font-size:14px;font-weight:600;margin-bottom:10px}
+.ai-side .ai-newchat{display:block;background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:3px;padding:8px;font-weight:600;font-size:13px;margin-bottom:10px}
+.ai-side .ai-newchat:hover{border-color:var(--ctl);filter:none}
+.ai-chatitem{border-radius:3px;padding:8px 10px;font-size:13.5px}
+.ai-chatitem.active{background:var(--bg3);color:var(--txt)}
+.ai-chatdel{opacity:.55}
+.ai-chatdel:hover{color:var(--redf,#ef4444)}
+.ai-panel.pb-full #pbAiChats{display:none}
+
+/* head */
+.ai-panel-head{padding:12px 14px;gap:6px;border-bottom:1px solid var(--line);min-height:53px;box-sizing:border-box}
+.ai-panel-title{font-size:14px;font-weight:600}
+.ai-panel-head .x,.pb-ai-icon{background:transparent;color:var(--mut);padding:5px;border-radius:3px;display:inline-grid;place-items:center}
+.ai-panel-head .x:hover,.pb-ai-icon:hover{color:var(--txt);background:var(--bg3)}
+.ai-panel-head .x svg,.pb-ai-icon svg{width:18px;height:18px}
+.pb-ai-new{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:3px;padding:4px 10px;font-size:12.5px;font-weight:600;gap:6px}
+.pb-ai-new:hover{border-color:var(--ctl)}
+.pb-ai-new svg{width:14px;height:14px}
+
+/* messages: bubbles, bot avatar, soft entrance */
+.ai-panel-log,.ai-panel.docked .ai-panel-log{padding:16px;gap:14px}
+.ai-panel.pb-full .ai-panel-log{padding:24px max(24px,calc((100% - 760px)/2))}
+.ai-msg{font-family:var(--font);font-size:14px;line-height:1.55;animation:pbMsgIn .22s cubic-bezier(.2,.7,.2,1) both}
+.ai-msg.noanim{animation:none}
+@keyframes pbMsgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-msg.user{max-width:85%;background:color-mix(in srgb,var(--accent) 24%,var(--bg2));color:var(--txt);padding:9px 13px;border-radius:8px;border-bottom-right-radius:3px;align-self:flex-end}
+.ai-msg.bot{position:relative;margin-left:34px;max-width:calc(100% - 34px);align-self:flex-start;background:var(--bg3);border:1px solid var(--line);border-radius:8px;border-bottom-left-radius:3px;padding:10px 13px}
+.ai-msg.bot::before{content:none}
+.ai-msg.bot::after{content:"";position:absolute;left:-30px;top:8px;width:20px;height:20px;background:var(--accent2);opacity:1;transition:opacity .35s ease;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4'/%3E%3Cpath d='M12 8a4 4 0 0 0 4 4 4 4 0 0 0-4 4 4 4 0 0 0-4-4 4 4 0 0 0 4-4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4'/%3E%3Cpath d='M12 8a4 4 0 0 0 4 4 4 4 0 0 0-4 4 4 4 0 0 0-4-4 4 4 0 0 0 4-4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ai-msg.bot.pending{background:transparent;border:0;padding:3px 0;margin-left:0}
+.ai-msg.bot.pending::before,.ai-msg.bot.pending::after{content:none}
+.ai-msg-text{font-family:var(--font);font-size:14px;line-height:1.55}
+.ai-chip{border-radius:4px;padding:9px 11px;font-size:13.5px}
+.ai-chip:hover{border-color:var(--ctl)}
+
+/* copy / read aloud: small, muted, borderless */
+.ai-msgtools{gap:2px;margin-top:6px}
+.ai-speak,.ai-panel .ai-speak{background:transparent;border:0;border-radius:3px;padding:4px;margin-top:0;color:var(--mut);opacity:.8}
+.ai-speak:hover{color:var(--txt);background:var(--bg2);border:0;opacity:1}
+.ai-speak svg{width:14px;height:14px}
+
+/* input row: no blue ring */
+.ai-panel-inputrow,.ai-panel.docked .ai-panel-inputrow{padding:12px 16px;gap:8px}
+.ai-panel.pb-full .ai-panel-inputrow{padding:12px max(24px,calc((100% - 760px)/2))}
+.ai-panel input:focus,.ai-panel input:focus-visible{outline:none !important;box-shadow:none !important;border-color:var(--ctl)}
+.ai-panel button:focus,.ai-panel button:focus-visible{outline:none !important;box-shadow:none !important}
+.ai-panel button:focus-visible{background-color:var(--bg3)}
+.ai-panel-inputrow button{width:38px;height:38px;border-radius:4px}
+.ai-panel-inputrow #aiChatSend:hover{transform:none;filter:brightness(1.1)}
+.ai-panel-inputrow #aiChatSend.stopbtn,.ai-panel-inputrow #aiChatSend.stopbtn:hover,.ai-panel-inputrow #aiChatSend.stopbtn:focus{background:var(--bg3);color:var(--txt);border:0;outline:none;box-shadow:none;filter:none}
+.ai-panel-inputrow #aiChatSend.stopbtn svg{width:13px;height:13px}
+.ai-disclaimer,.ai-panel.docked .ai-disclaimer{padding:0 16px 10px;margin-top:-4px}
+
+/* typing: newest characters fade in */
+.pb-fade{transition:opacity .15s linear}
+.ai-msg.bot.typing .ai-msg-text::after{content:none}
+
+/* status while waiting: hidden for the first second, then a plain word */
+.ai-msg.bot.pending .ai-think{visibility:hidden}
+.ai-msg.bot.pending.pb-show .ai-think{visibility:visible}
+.ai-think-dots,.ai-think-time{display:none !important}
+.ai-think{display:flex;align-items:center;gap:10px}
+.ai-think-logo{display:inline-flex !important;width:32px;height:32px;color:var(--accent2);flex:none}
+.ai-think-label{font-weight:500;color:var(--mut)}
+.ai-think-label.swap{animation:pbWord .25s ease}
+@keyframes pbWord{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .ai-panel.show,.ai-panel.show.closing,.ai-panel.pb-full.show,.ai-panel.pb-full.show.closing,.ai-msg,.ai-think-label.swap{animation:none !important}
+  .pb-fade,.main,.ai-side,.ai-panel.showlist .ai-side{transition:none !important}
+}
+
+/* the panel is gone when it is not shown (a stuck closing state can never leave a strip at the edge) */
+.ai-panel:not(.show){display:none !important}
+/* corner button: while the mouse is over it the logo starts slowly, speeds up to a steady speed and keeps spinning; a flat ring spreads out from the button */
+#aiFab{position:fixed;overflow:visible}
+#aiFab svg{transition:none;transform-origin:50% 50%}
+#aiFab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #3b82f6;opacity:0;pointer-events:none}
+#aiFab:hover{background:#4b8ff8 !important}
+#aiFab:hover svg{animation:pbSpinUp 1.6s cubic-bezier(.55,.085,.68,.53) forwards,pbSpinGo .9s linear 1.6s infinite}
+#aiFab:hover::after{animation:pbRing 1.4s ease-out infinite}
+@keyframes pbSpinUp{from{transform:rotate(0)}to{transform:rotate(320deg)}}
+@keyframes pbSpinGo{from{transform:rotate(320deg)}to{transform:rotate(680deg)}}
+@keyframes pbRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){#aiFab:hover svg,#aiFab:hover::after{animation:none}}
+
+.ai-msg.bot.typing::after{opacity:0}
+/* the little drawings, one per status word. Flat, one colour; motion is CSS only. */
+.pb-art{display:block;overflow:visible}
+.pb-art .rays,.pb-art .st1,.pb-art .st2{animation:pbBlink 1.6s ease-in-out infinite}
+.pb-art .st2{animation-delay:.5s}
+.pb-art .bb{fill:var(--accent);fill-opacity:0;animation:pbBulb 1.6s ease-in-out infinite}
+.pb-art .food{fill:var(--accent);fill-opacity:.35;animation:pbHop 1s ease-in-out infinite}
+.pb-art .loaf{fill:var(--accent);fill-opacity:.4;transform-box:fill-box;transform-origin:50% 100%;animation:pbRise 1.8s ease-in-out infinite}
+.pb-art .spoon{transform-box:view-box;transform-origin:16px 19px;animation:pbSwing 1.2s ease-in-out infinite alternate}
+.pb-art .b1,.pb-art .b2{fill:var(--accent);fill-opacity:.5;stroke:none;animation:pbBubble 1.5s ease-in infinite}
+.pb-art .b2{animation-delay:.6s}
+.pb-art .pen{fill:var(--accent);fill-opacity:.3;animation:pbWrite 2s ease-in-out infinite}
+.pb-art .ln{stroke-dasharray:22;stroke-dashoffset:22;animation:pbDraw 2s ease-in-out infinite}
+@keyframes pbBlink{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes pbBulb{0%,100%{fill-opacity:0}50%{fill-opacity:.3}}
+@keyframes pbHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pbRise{0%,100%{transform:scaleY(.7)}50%{transform:scaleY(1.05)}}
+@keyframes pbSwing{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes pbBubble{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-7px);opacity:0}}
+@keyframes pbWrite{0%{transform:translateX(-1px)}50%{transform:translateX(5px)}100%{transform:translateX(-1px)}}
+@keyframes pbDraw{0%{stroke-dashoffset:22}60%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.pb-art *{animation:none !important}.pb-art .ln{stroke-dashoffset:0}}

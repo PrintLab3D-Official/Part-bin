@@ -1,0 +1,174 @@
+/* =====================================================================
+   Parts Bin, Dashboard (Nov 2026): one screen, never scrolls, roomy.
+   Blocks sit in a grid whose rows share the window height; each block
+   shows as many 36px rows as it has room for (js/50-dash2.js).
+   ===================================================================== */
+body.on-dash .app{height:100vh;min-height:0;overflow:hidden}
+body.on-dash .main{height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:var(--s4)}
+body.on-dash .main>*{flex-shrink:0}
+body.on-dash .main>#grid{flex:1 1 0;min-height:0}
+
+.grid.dash2{display:grid;gap:28px 40px;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;align-items:stretch;overflow:hidden;min-height:0}
+.grid.dash2.narrow{gap:22px 32px}
+.grid.dash2.narrow .mapblk{display:none}
+.grid.dash2 .blk{min-height:0;min-width:0;display:flex;flex-direction:column}
+.grid.dash2 .bh,.d2-chg .bh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px;flex:none}
+.grid.dash2 .bh h2,.d2-chg .bh h2{font:600 14px/1.2 var(--font);margin:0;white-space:nowrap}
+.grid.dash2 .bh .n,.d2-chg .bh .n{color:var(--mut);font-size:12px;white-space:nowrap}
+.bh-a,.d2-links button{margin-left:auto;background:none;border:0;padding:0;color:var(--accent2);font:500 12px var(--font);cursor:pointer;white-space:nowrap}
+.bh-a:hover,.d2-links button:hover{text-decoration:underline}
+.grid.dash2 .rows{flex:1;min-height:0;overflow:hidden}
+.grid.dash2 .r{display:flex;align-items:center;gap:14px;height:36px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);min-width:0;cursor:pointer;font-size:13px}
+.grid.dash2 .r:last-child{border-bottom:0}
+.grid.dash2 .r:hover{background:var(--bg2)}
+.grid.dash2 .attnblk .r:hover{background:var(--bg3)}
+.grid.dash2 .r .mut,.grid.dash2 .legend,.grid.dash2 .cab .cn{color:var(--mut)}
+.grid.dash2 .clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.grid.dash2 .fl{flex:1}
+.grid.dash2 .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid.dash2 .loc{flex:none;width:96px}
+.grid.dash2.narrow .r .loc{display:none}
+.grid.dash2 .qn{flex:none;width:30px;text-align:right}
+.grid.dash2 .when{flex:none;width:78px}
+.grid.dash2 .kind{flex:none;width:38px;font-size:11.5px;text-align:right}
+.grid.dash2 .due{flex:none;width:88px;text-align:right}
+.grid.dash2 .due.late{color:var(--red)}
+.grid.dash2 .pn{flex:none;width:40px}
+.grid.dash2 .bar{flex:none;width:72px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.grid.dash2 .bar i{display:block;height:100%;background:var(--green)}
+.grid.dash2 .chip{flex:none;width:38px;height:18px;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;font-weight:600;border-radius:2px;padding:0;border:0;margin:0}
+.grid.dash2 .chip.out{background:var(--redf);color:var(--on-red)}
+.grid.dash2 .chip.low{background:var(--yellow);color:var(--on-yellow)}
+.grid.dash2 .attnblk{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 6px}
+.grid.dash2 .attnblk .bh{border-bottom-color:var(--ctl)}
+.d2-empty{color:var(--mut);font-size:13px;padding:10px 0}
+
+.d2-stock{display:flex;align-items:baseline;gap:30px;padding:2px 0;min-width:0;white-space:nowrap;overflow:hidden}
+.d2-stock .big{font:600 34px/1 var(--f-head)}
+.d2-stock .big small{font:400 13px var(--font);color:var(--mut);margin-left:6px}
+.d2-stock .s{color:var(--mut);font-size:13px}
+.d2-stock .s b{font-weight:600;font-size:16px;margin-right:5px;color:var(--txt)}
+.d2-stock .s.low b{color:var(--yellow)}
+.d2-stock .s.out b{color:var(--redf)}
+.d2-stockwrap{min-width:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.pb-eye{width:26px;height:26px;padding:0;margin-left:auto;align-self:center;display:inline-grid;place-items:center;background:none;border:0;border-radius:3px;color:var(--txt);opacity:.85;cursor:pointer;box-shadow:none}
+.pb-eye:hover,.pb-eye:focus-visible{opacity:1;background:var(--bg2)}
+.pb-eye svg{width:15px;height:15px}
+.stats .pb-eye{margin-left:0;flex:none}
+/* the value sits at the right end, right beside the eye; the eye stays in the same corner whether the value is shown or hidden */
+.stats .stat.valstat{margin-left:auto}
+.stats:not(:has(.stat.valstat)) .pb-eye{margin-left:auto}
+.d2-run{display:flex;align-items:baseline;gap:10px;font-size:12px;white-space:nowrap;min-width:0}
+.d2-run .lbl,.d2-run .ck{flex:none}
+.d2-run .clip{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.d2-run>.mut:not(.lbl):not(.ck){overflow:hidden;text-overflow:ellipsis;min-width:0}
+.d2-run b{font-weight:600}
+.d2-run .bh-a{margin-left:0;flex:none}
+@media (max-height:720px){.d2-stock .big{font-size:28px}}
+
+/* drawer map: a cell with several sections is split into equal stacked parts, same size as a whole cell */
+.grid.dash2 .mapblk{overflow:hidden}
+
+/* title row links */
+.d2-links{display:none;gap:18px;margin-left:18px}
+.d2-links button{margin-left:0;font-size:13px}
+body.on-dash .d2-links{display:inline-flex}
+body.on-dash #subhead{display:inline-block}
+body.on-dash h1#greeting{font-size:34px}
+
+/* changes pop-up */
+#dashChgOv{align-items:center}
+.d2-chg{background:var(--bg2);border:1px solid var(--line);border-radius:6px;width:100%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;padding:16px 20px;box-shadow:var(--shadow)}
+.d2-chgbody{overflow:auto;min-height:0}
+.d2-chg .dash-list li>span:last-child{white-space:nowrap}
+
+/* Projects tab: show-done and +N more are small text buttons */
+.pmorebtn{background:none;border:0;padding:2px 0;color:var(--accent2);font:500 12px var(--font);cursor:pointer;text-align:left;display:block}
+.pmorebtn:hover{text-decoration:underline}
+
+.pcard .pphoto{height:190px}
+#pPhotos{grid-template-columns:repeat(auto-fill,170px);gap:10px}
+#pPhotos .photoslot{flex:none;width:170px;aspect-ratio:4/3;font-size:13px}
+.pret{display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer}
+.pret input{width:auto;margin:0}
+
+/* Settings > Dashboard: only a Show switch per block */
+#dashSetBody .dset-row{grid-template-columns:minmax(110px,1fr) 44px;max-width:480px}
+body[data-style$="light"] .d2-stock .s.low b{color:#a16207}
+/* temporary "low and out only" filter from the Dashboard */
+.pb-tmpfilter{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg2);font-size:12.5px}
+.pb-tmpfilter button{background:none;border:0;padding:0 6px;color:var(--mut);font-size:16px;line-height:1;cursor:pointer;box-shadow:none}
+.pb-tmpfilter button:hover{color:var(--txt)}
+
+/* Drawer map: the same look as before (clean.css .dash-cabs / .dash-cgrid .cell), plus split cells */
+.grid.dash2 .map{padding-top:8px;overflow:hidden;min-height:0;flex:0 1 auto}
+.grid.dash2 .map .dash-maplegend{margin-bottom:var(--s3)}
+.grid.dash2 .dash-cgrid .cell{box-sizing:border-box;font:inherit;color:inherit}
+.dash-cgrid .cell.split{overflow:hidden}
+.dash-cgrid .cell .ss{position:absolute;left:0;right:0;display:block}
+.dash-cgrid .cell .ss+.ss{border-top:1px solid var(--line)}
+.dash-cgrid .cell .ss.ok{background:var(--cell-ok)}
+.dash-cgrid .cell .ss.low{background:linear-gradient(to top,var(--yellow) 0 45%,transparent 45%)}
+.dash-cgrid .cell .ss.out::before,.dash-cgrid .cell .ss.out::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.5px;background:var(--redf);transform:translate(-50%,-50%) rotate(45deg)}
+.dash-cgrid .cell .ss.out::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* ===== old look back (beaa366): boxed sections, donut status box, tables ===== */
+.grid.dash2>.dash-sec{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg);min-width:0;overflow:hidden;display:flex;flex-direction:column;position:relative;container-type:inline-size}
+.grid.dash2>.dash-status{flex-direction:row;align-items:center;gap:var(--s4);padding:12px 44px 12px 18px;flex-wrap:nowrap}
+.grid.dash2>.dash-sec h2{flex:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px;padding-right:0;margin-bottom:8px;white-space:nowrap}
+.grid.dash2>.dash-sec h2 small{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.grid.dash2 .d2all{margin-left:auto;flex:none}
+.grid.dash2 .d2c{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;margin:0;padding:0}
+.grid.dash2 .d2c::-webkit-scrollbar,.grid.dash2 .map::-webkit-scrollbar,.grid.dash2 .dash-cabs::-webkit-scrollbar{display:none;width:0;height:0}
+.grid.dash2 .dash-t{table-layout:auto}
+.grid.dash2 .dash-t td,.grid.dash2 .dash-t th{white-space:nowrap;overflow-wrap:normal}
+.grid.dash2 .dash-t td.c-name{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}
+.grid.dash2 .dash-t td.c-where{max-width:104px;overflow:hidden;text-overflow:ellipsis}
+.grid.dash2 .dash-list li{min-width:0}
+.grid.dash2 .dash-list .d2t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid.dash2 .dash-list .dash-time{width:78px}
+.grid.dash2 .dash-prow{display:grid;grid-template-columns:minmax(0,1.1fr) 52px 64px minmax(0,1fr);gap:12px;align-items:center;padding:0;height:36px;border-bottom:1px solid var(--line);cursor:pointer}
+.grid.dash2 .dash-prow:last-child{border-bottom:0}
+.grid.dash2 .dash-prow .d2t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.grid.dash2 .dash-prow .d2t.mut{font-weight:400}
+.grid.dash2 .dash-ledewrap{flex:1;min-width:0;padding-left:var(--s4);border-left:1px solid var(--line)}
+.grid.dash2 .dash-lede{font-size:15px;line-height:1.45}
+.grid.dash2 .dash-meta{margin:4px 0 0}
+.grid.dash2 .d2-run{margin:6px 0 0}
+.grid.dash2 .dash-status .pb-eye{position:absolute;top:10px;right:12px;margin:0}
+.grid.dash2 .dash-donut{flex:none}
+.grid.dash2 .dash-legend{white-space:nowrap}
+@container (max-width:470px){.c-id,.c-re{display:none}}
+@container (max-width:380px){.c-where{display:none}}
+.grid.dash2.compact .dash-donut{width:72px;height:72px}
+.grid.dash2.compact>.dash-status{padding:8px 36px 8px 14px}
+.grid.dash2.compact .dash-lede{font-size:13px;line-height:1.35}
+.grid.dash2.compact>.dash-sec{padding:10px 14px}
+.grid.dash2.compact .dash-t td{padding:4px var(--s2)}
+.grid.dash2.narrow .dash-legend{display:none}
+.grid.dash2 .mapblk .map{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:4px}
+.grid.dash2 .dash-list .dash-tag{flex:none;align-self:center;width:auto}
+
+/* Drawer map (21 Nov, round 2): Stocked = grey fill, Low = full yellow rectangle, Out = red outline with a cross, Empty = faint outline. Same yellow in every style. */
+.dash-cgrid .cell.low,.dash-maplegend .cell.low{background:var(--yellow);border:1px solid var(--yellow)}
+body[data-style="clean-light"] .dash-cgrid .cell.low,body[data-style="clean-light"] .dash-maplegend .cell.low{background:var(--yellow);border-color:#d4a90a}
+.dash-cgrid .cell.out,.dash-maplegend .cell.out{background:transparent;border:2px solid var(--redf)}
+.dash-cgrid .cell.out::before,.dash-cgrid .cell.out::after,.dash-maplegend .cell.out::before,.dash-maplegend .cell.out::after{content:"" !important;position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--redf);transform:translate(-50%,-50%) rotate(45deg)}
+.dash-cgrid .cell.out::after,.dash-maplegend .cell.out::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.dash-maplegend .cell.out::before,.dash-maplegend .cell.out::after{width:8px}
+.dash-cgrid .cell .ss.low{background:var(--yellow);box-shadow:none}
+.dash-cgrid .cell .ss.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--redf)}
+.dash-cgrid .cell .ss.out::before,.dash-cgrid .cell .ss.out::after{content:"" !important;position:absolute;left:50%;top:50%;width:9px;height:1.5px;background:var(--redf);transform:translate(-50%,-50%) rotate(45deg)}
+.dash-cgrid .cell .ss.out::after{transform:translate(-50%,-50%) rotate(-45deg)}
+/* many cabinets: one row you can scroll sideways (no bar), instead of cutting them off */
+.grid.dash2 .map{overflow:auto;scrollbar-width:none;min-height:0}
+.grid.dash2 .dash-cabs{flex-wrap:nowrap !important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:26px}
+.grid.dash2 .dash-cab{flex:none}
+
+/* nothing wraps in the Dashboard boxes (seen: "11 /" and "11" on two lines, and "Mon, 23" over "Nov") */
+.grid.dash2 .dash-prow>span{white-space:nowrap}
+.grid.dash2 .dash-prow{grid-template-columns:minmax(0,1.1fr) 64px 64px minmax(0,1fr)}
+.grid.dash2 .dash-list .dash-time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the "Changes" link sits on the same line as the date under the greeting */
+.d2-links{display:inline-flex;align-items:baseline;gap:12px;margin-left:12px;line-height:1;vertical-align:baseline}
+.d2-links button{padding:0;background:none;border:0;font:inherit;font-size:inherit;line-height:inherit;color:var(--accent2)}

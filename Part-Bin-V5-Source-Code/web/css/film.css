@@ -1,0 +1,135 @@
+/* Update pop-up film (Nov 2026): one SVG that fills the pane; vector only, so it is sharp at any scaling */
+.upd-film.uf3{position:relative;overflow:hidden;background:var(--bg);padding:0;min-height:360px}
+.uf3-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.uf3-body{fill:var(--bg3);stroke:var(--line);stroke-width:2}
+.uf3-tray{fill:var(--bg)}
+.uf3-lead{stroke:var(--mut)}
+.uf3-pin{fill:var(--mut)}
+.uf3-ver{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:30px;fill:var(--txt);opacity:0}
+.uf3-dr{animation:uf3dr 3.2s cubic-bezier(.45,0,.25,1) both}
+.uf3-pt{opacity:0;animation:uf3pt 3.2s cubic-bezier(.5,0,.3,1) both}
+.uf3-ver{animation:uf3ver .9s ease-out 5.4s both}
+@keyframes uf3dr{0%,6%{transform:translateY(0)}22%,52%{transform:translateY(30px)}78%,100%{transform:translateY(0)}}
+@keyframes uf3pt{0%,18%{transform:translateY(-90px);opacity:0}24%{opacity:1}42%,100%{transform:translateY(0);opacity:1}}
+@keyframes uf3ver{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.uf3-dr{animation:none}.uf3-pt{animation:none;opacity:0}.uf3-ver{animation:none;opacity:1}}
+
+/* ---------- What's New tour: layout (Dec 2026) + flat SVG pictures (js/36-v5film.js pbfTourArt) ----------
+   The pop-up is large and centred and grows with the window. Title, text, dots and buttons keep their
+   own space; the picture takes whatever is left and is scaled inside it, never cropped. */
+#wnOverlay{--wnp:clamp(8px,2.2vmin,28px);padding:var(--wnp);align-items:center;justify-content:center;overflow:hidden}
+#wnOverlay .wn-modal{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;
+  width:min(100%,1680px,calc((100vh - 2 * var(--wnp)) * 1.75));width:min(100%,1680px,calc((100dvh - 2 * var(--wnp)) * 1.75));
+  height:min(100%,1100px);max-width:none;max-height:100%}
+#wnOverlay #wnBody{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:clamp(38px,5.5vmin,56px) clamp(14px,3.4vmin,48px) clamp(8px,1.4vmin,16px)}
+#wnOverlay .wn-slide{flex:1 0 auto;height:100%;display:flex;flex-direction:column;min-width:0;text-align:center}
+#wnOverlay .wn-slide>*{flex:0 0 auto}
+#wnOverlay .wn-slide>.wn-stage{flex:1 1 0;min-height:110px;container-type:size;display:flex;align-items:center;justify-content:center;margin-bottom:clamp(8px,1.8vmin,20px)}
+#wnOverlay .wn-art{display:block;position:relative;flex:none;width:min(100cqw,200cqh);height:min(100cqh,75cqw);margin:0;padding:0;overflow:hidden;background:#1a1e25;border:1px solid var(--line);border-radius:var(--r,6px)}
+#wnOverlay .wn-tf{position:absolute;inset:0}
+/* canvas films: the 800 x 600 stage keeps its shape inside the box, the same flat colour fills the rest */
+#wnOverlay .wn-art .wn-canvas{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#1a1e25}
+/* slide 1: the "Parts Bin V5" picture is fitted whole (the update pop-up's minimum height does not apply here) */
+#wnOverlay .wn-art .wn-launch{position:absolute;inset:0;width:auto;height:auto;min-height:0;padding:2.5%;border:0;border-radius:0;background:var(--bg2)}
+#wnOverlay .wn-art .wn-launch svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+#wnOverlay .wn-title{font-size:clamp(20px,3.3vmin,34px);margin:0 0 clamp(4px,1vmin,10px);line-height:1.2}
+#wnOverlay .wn-text{font-size:clamp(13.5px,1.85vmin,19px);line-height:1.55;margin:0 auto;max-width:46em;min-height:4.7em}
+#wnOverlay .wn-warn,#wnOverlay .wn-note-sm{margin-top:6px}
+#wnOverlay .wn-slider{width:100%;margin:clamp(8px,1.4vmin,16px) auto 2px}
+#wnOverlay .wn-x{top:12px;right:12px}
+#wnOverlay .wn-foot{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 14px;min-width:0;padding:clamp(9px,1.6vmin,18px) clamp(14px,3vmin,32px)}
+#wnOverlay .wn-dots{flex:1 1 200px;min-width:0;flex-wrap:wrap;gap:6px}
+#wnOverlay .wn-hint:empty{display:none}
+#wnOverlay .wn-nav{flex:0 0 auto}
+/* "smaller things": a tidy two-column list in place of the paragraph */
+#wnOverlay .wn-list{display:grid;grid-template-columns:1fr 1fr;gap:.3em 2em;width:100%;max-width:52em;margin:0 auto;padding:0;list-style:none;text-align:left;font-size:clamp(12.5px,1.75vmin,18px);line-height:1.35;color:var(--mut)}
+#wnOverlay .wn-list li{position:relative;padding-left:16px}
+#wnOverlay .wn-list li::before{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;background:var(--accent)}
+@media (max-height:600px){
+  #wnOverlay #wnBody{padding-top:34px}
+  #wnOverlay .wn-text{line-height:1.45;min-height:0}
+  #wnOverlay .wn-list{font-size:12px;gap:.15em 1.4em}
+  #wnOverlay .wn-slider{transform:scale(.9);margin:2px auto 0}
+  #wnOverlay .wn-slide>.wn-stage{min-height:76px}
+}
+@media (max-width:520px){#wnOverlay .wn-list{grid-template-columns:1fr}}
+/* vertical screens: the pop-up is only as tall as it needs, the picture spans its width */
+@media (orientation:portrait){
+  #wnOverlay .wn-modal{width:min(100%,1200px);height:auto}
+  #wnOverlay #wnBody{flex:0 1 auto;display:block}
+  #wnOverlay .wn-slide{height:auto}
+  #wnOverlay .wn-slide>.wn-stage{flex:none;min-height:0;container-type:inline-size;margin-bottom:clamp(12px,2vh,34px)}
+  #wnOverlay .wn-art{width:min(100cqw,54vh);height:auto;aspect-ratio:1/1}
+  #wnOverlay .wn-title{font-size:clamp(21px,4.6vw,46px)}
+  #wnOverlay .wn-text{font-size:clamp(14px,2.7vw,28px);min-height:7.8em}
+  #wnOverlay .wn-list{grid-template-columns:1fr 1fr;align-content:start;max-width:44em;min-height:10.5em;font-size:clamp(13px,2.4vw,25px)}
+  #wnOverlay .wn-dots{flex-basis:100%;justify-content:center}
+  #wnOverlay .wn-step{margin-right:auto}
+  #wnOverlay .wn-nav button{font-size:clamp(14px,1.8vw,19px)}
+}
+@media (orientation:portrait) and (max-width:480px){#wnOverlay .wn-list{grid-template-columns:1fr}}
+@media (orientation:portrait){#wnOverlay .wn-slide:has(.wn-list) .wn-art{width:min(100cqw,40vh)}}
+.tf-svg{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.tf-svg rect,.tf-svg g,.tf-svg path,.tf-svg circle,.tf-svg text,.tf-svg line{transform-box:fill-box}
+.tf-win{fill:var(--bg2);stroke:var(--line);stroke-width:1.5}
+.tf-pane{fill:var(--bg)}
+.tf-card,.tf-field,.tf-label{fill:var(--bg3);stroke:var(--line);stroke-width:1.5}
+.tf-field{fill:var(--bg)}
+.tf-row{fill:var(--bg3)}
+.tf-thumb,.tf-photo{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.tf-photo{stroke-dasharray:5 5}
+.tf-tile{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.tf-bigtile{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tf-bar{fill:var(--line)}
+.tf-bar2{fill:var(--mut);opacity:.7}
+.tf-pill{fill:var(--line)}
+.tf-chip{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.tf-t{fill:var(--txt)}
+.tf-m{fill:var(--mut)}
+.tf-b{font-weight:600}
+.tf-onacc{fill:var(--on-accent,#fff)}
+.tf-acc{fill:var(--accent)}
+.tf-accl-t{fill:var(--accent)}
+.tf-amber{fill:var(--amber)}.tf-amber-t{fill:var(--amber)}
+.tf-red{fill:var(--red)}
+.tf-ink{fill:var(--mut)}
+.tf-mutf{fill:var(--mut)}
+.tf-green-s{fill:none;stroke:var(--green);stroke-width:2.5}
+.tf-ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tf-sep{stroke:var(--line);stroke-width:1.2}
+.tf-dim{stroke:var(--mut);stroke-width:1.4}
+.tf-acc-s{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.tf-chk{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tf-chk2{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:0}
+.tf-shield{fill:var(--bg);stroke:var(--accent);stroke-width:3}
+.tf-slash{stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.tf-trk{fill:var(--accent)}
+.tf-knob{fill:#fff}
+.tf-mark{fill:none;stroke:var(--accent);stroke-width:2}
+.tf-hl{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:1.5}
+.tf-ring{fill:none;stroke:var(--accent);stroke-width:2.5}
+.tf-cov{fill:var(--bg3);transform:scaleX(0);transform-origin:100% 50%}
+.tf-tv{fill:var(--bg3);stroke:var(--mut);stroke-width:3}
+.tf-key{fill:var(--bg3);stroke:var(--mut);stroke-width:2}
+.tf-cur{fill:var(--txt);stroke:var(--bg);stroke-width:1.5}
+.tf-file{fill:var(--bg);stroke:var(--mut);stroke-width:2}
+.tf-tray{fill:var(--bg3);stroke:var(--mut);stroke-width:2}
+.tf-track{fill:var(--line)}
+.tf-in{animation:tfIn .55s ease-out var(--d,0s) both}
+.tf-pop{transform-origin:center;animation:tfPop .5s cubic-bezier(.2,.9,.3,1.3) var(--d,0s) both}
+@keyframes tfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tfPop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+body[data-style="hc"] .tf-hl{fill-opacity:0}
+@media (prefers-reduced-motion:reduce){.tf-svg *{animation:none!important}}
+
+/* the last screen has no picture: its list and slider sit in the middle */
+#wnOverlay .wn-slide.wn-nofilm{justify-content:center}
+#wnOverlay .wn-slide.wn-nofilm .wn-title{margin-bottom:clamp(12px,3vmin,28px)}
+#wnOverlay .wn-slide.wn-nofilm .wn-slider{margin-top:clamp(14px,3vmin,30px)}
+#wnOverlay .wn-slide.wn-nofilm .wn-list{max-width:60em}
+
+/* ---- 19 Dec 2026: smoother tour (slides fade out then in, no blur behind a live canvas) ---- */
+#wnOverlay{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,6,12,.82)}
+.wn-slide{will-change:opacity,transform}
+.wn-slide.out{opacity:0;transform:translateX(-26px);transition:opacity .16s ease,transform .17s ease-in}
+.wn-slide.in:not(.out){transition:opacity .34s ease,transform .42s cubic-bezier(.22,.9,.3,1)}

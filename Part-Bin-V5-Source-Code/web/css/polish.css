@@ -1,0 +1,712 @@
+/* Polish round, 4 Dec 2026. Flat colours only. Loaded last. */
+
+/* ---- only real content can be highlighted, never buttons, sidebar or labels ---- */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"],
+.cname,.cr-name,.cr-id,.cr-loc,.cr-price,.card .meta .chip b,.dash-t td.c-id,.dash-t td.c-name,
+.complrow .cr-id,.complrow .cr-name,.complrow .cr-lcsc,.ofacts,.pdesc,.pnotes,.ai-msg-text,.ai-msg.user,#aiInfoBody,.cal-ev-body,#lpName,#lpId{-webkit-user-select:text;user-select:text}
+button,.navtab,.sidebar *,.crhead *,.card .meta button *{-webkit-user-select:none !important;user-select:none !important}
+img{-webkit-user-drag:none}
+
+/* ---- Compartments: everything stays inside its card and the window ---- */
+.main{min-width:0}
+.grid.compgrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.grid.compgrid .ccard{min-width:0;overflow:hidden}
+.grid.compgrid .ccard .cchead .cname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid.compgrid .complist{flex-direction:column;flex-wrap:nowrap;min-width:0}
+.grid.compgrid .compitem{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.compgrid .cab3d,.grid.compgrid .drawergrid{min-width:0;max-width:100%}
+.grid.compgrid .drawergrid:not(.vert)>.drawer{min-width:0}
+.grid.compgrid .drawergrid.vert{overflow-x:auto}
+
+/* ---- part cards: the same corners on every card ---- */
+.card .thumb .lowbadge,.card .thumb .outbadge{right:auto;max-width:calc(100% - 100px);white-space:nowrap;overflow:hidden}
+.card .meta button.oidchip{cursor:pointer;font:inherit;font-size:11px;display:inline-flex;align-items:center;gap:5px;line-height:inherit;color:var(--mut)}
+.card .meta button.oidchip svg{width:11px;height:11px;flex:none}
+.card .meta button.oidchip:hover{color:var(--txt);border-color:var(--accent)}
+.card .cfoot{gap:6px}
+.card .cfoot>a{flex:1 1 0;min-width:0;container-type:inline-size}
+.card .cfoot .iconbtn{flex:none}
+.card .cfoot .buybtn{padding-left:6px;padding-right:6px;font-size:13px}
+@container (max-width:150px){.buyat{display:none}}
+
+/* ---- corner button: clear of the edge, and the last row can scroll out from under it ---- */
+#aiFab,body[data-aipos] #aiFab{right:24px;bottom:24px;width:52px;height:52px}
+body:not(.on-dash) .main{padding-bottom:96px !important}
+
+/* ---- right-click menu ---- */
+.pb-menu{position:fixed;z-index:200;min-width:216px;max-width:300px;background:var(--bg2);color:var(--txt);border:1px solid var(--ctl);border-radius:8px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-height:calc(100vh - 16px);overflow:auto}
+.pb-menu-h{font-size:11.5px;color:var(--mut);padding:5px 9px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line);margin-bottom:4px}
+body .pb-menu button[role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-radius:5px;color:inherit;text-align:left;padding:7px 9px;font-size:13px;font-weight:500}
+.pb-menu button[role=menuitem] svg,.pb-menu button[role=menuitem] i{width:15px;height:15px;flex:none;color:var(--mut)}
+.pb-menu button[role=menuitem] span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .pb-menu button[role=menuitem]:hover,body .pb-menu button[role=menuitem]:focus-visible{background:var(--bg3);outline:none;filter:none;transform:none}
+.pb-menu button.danger,.pb-menu button.danger svg{color:var(--redf) !important}
+.pb-menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.pb-menu-qty{display:flex;align-items:center;gap:6px;padding:5px 9px}
+.pb-menu-qty span{flex:1;font-size:13px}
+body .pb-menu-qty button{width:28px;height:28px;padding:0;display:grid;place-items:center;flex:none;background:var(--bg3);color:var(--txt);border:1px solid var(--line);border-radius:5px}
+.pb-menu .pb-menu-qty input[type=number]{width:62px;height:28px;padding:0 6px;text-align:center;font-size:13px}
+
+/* ---- checklists inside a task ---- */
+.cal-task.has-steps{flex-wrap:wrap}
+.tk-steps{flex:0 0 100%;min-width:0;padding-left:34px;box-sizing:border-box}
+body .tk-sum{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;color:var(--mut);padding:4px 0;font-size:12px;font-weight:500;text-align:left}
+body .tk-sum:hover{color:var(--txt);filter:none;transform:none}
+.tk-sum b{color:var(--txt);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.tk-sum u{margin-left:auto;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-right:6px}
+.tk-steps.open .tk-sum u{transform:rotate(225deg) translate(-2px,-2px)}
+body .tk-addicon{background:transparent;border:0;color:var(--mut);padding:2px;width:24px;height:24px;flex:none;display:grid;place-items:center}
+body .tk-addicon:hover{color:var(--accent2);filter:none;transform:none}
+.tk-addicon svg{width:15px;height:15px}
+.tk-bar{flex:0 1 150px;height:6px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.tk-bar i{display:block;height:100%;background:var(--green)}
+.tk-steps ul{list-style:none;margin:2px 0 6px;padding:0;border-left:2px solid var(--line)}
+.tk-steps li{display:flex;align-items:center;gap:9px;padding:4px 0 4px 10px;font-size:13px}
+.tk-steps li .task-check{width:18px;height:18px;min-width:18px;padding:0;flex:none}
+.tk-steps li .step-t{flex:1;min-width:0;overflow-wrap:anywhere;cursor:text}
+.tk-steps li.done .step-t{color:var(--mut);text-decoration:line-through}
+body .tk-steps .step-x{background:transparent;border:0;color:var(--mut);padding:2px;width:22px;height:22px;opacity:0;flex:none}
+.tk-steps li:hover .step-x,.tk-steps .step-x:focus-visible{opacity:1}
+body .tk-steps .step-x:hover{color:var(--redf);filter:none}
+.tk-steps .step-x svg{width:13px;height:13px}
+.tk-steps input.step-add{width:100%;box-sizing:border-box;font-size:13px;padding:6px 10px;margin-bottom:6px}
+#calStepsNew{flex:0 0 100%;width:100%}
+body #calStepsNew .tk-newbtn{background:transparent;border:0;color:var(--accent2);padding:4px 0;font-size:12.5px;font-weight:600}
+.nt-ov{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.nt-ov.show{display:flex}
+.nt-box{width:min(480px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt)}
+.nt-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.nt-head h3{flex:1;margin:0;font:600 18px "Bricolage Grotesque","Segoe UI",sans-serif}
+body .nt-box .nt-x,body .nt-box .nt-del{flex:none;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--mut)}
+.nt-box .nt-x svg,.nt-box .nt-del svg{width:15px;height:15px}
+.nt-body{padding:12px 16px;overflow-y:auto;min-height:0}
+.nt-l{display:block;margin:8px 0 5px;font-size:12.5px;color:var(--mut)}
+body .nt-box input[type=text],body .nt-box input[type=date]{width:100%;box-sizing:border-box;margin:0;padding:8px 10px;font:inherit;font-size:13.5px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:5px}
+.nt-two{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.nt-rep{display:flex;align-items:center;gap:8px;font-size:13px;padding-bottom:8px;margin:0}
+#ntSteps{margin:0;padding:0;list-style:none;counter-reset:nt;display:flex;flex-direction:column;gap:7px}
+#ntSteps li{counter-increment:nt;display:flex;align-items:center;gap:8px}
+#ntSteps li:before{content:counter(nt);flex:none;width:18px;text-align:right;font-size:12px;color:var(--mut)}
+body .nt-box .nt-more{margin:9px 0 0 26px;padding:3px 0;background:transparent;border:0;color:var(--accent2);font:600 12.5px var(--font)}
+.nt-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+body .nt-box .nt-go{background:var(--accent);color:#0b1220;border:0;border-radius:5px;padding:8px 18px;font:600 13px var(--font)}
+.cal-chip s{text-decoration:none;font-size:10px;margin-left:auto;padding-left:4px;color:var(--mut);flex:none}
+.d2-steps{flex:none;font-size:11px;font-family:"IBM Plex Mono",monospace;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-left:auto}
+.grid.dash2 [data-list=today] .dash-tag{display:none}
+
+/* ---- assistant replies ---- */
+.ai-msg-text .ai-h{display:block;font-weight:600;line-height:1.35;margin:10px 0 3px}
+.ai-msg-text .ai-h:first-child{margin-top:0}
+.ai-msg-text .ai-h1{font-size:16px}.ai-msg-text .ai-h2{font-size:15px}.ai-msg-text .ai-h3{font-size:14px}
+.ai-msg-text .ai-li{display:flex;gap:8px;margin:2px 0}
+.ai-msg-text .ai-li>i{font-style:normal;color:var(--mut);flex:none;min-width:12px;text-align:right}
+.ai-msg-text .ai-li>span{flex:1;min-width:0}
+.ai-msg-text code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* ---- Dec 2026 (8 Dec): calendar fixes ----
+   1) (The expanded view was removed on 10 Dec 2026.)
+      ".big" rules in cal2.css / orders2.css / portrait.css are unused now (the class is never set).
+   2) A closed panel is really gone: it slides off by its width plus a margin and is then hidden, so no strip stays on the
+      right edge in either size. */
+.tasks-panel{transform:translateX(calc(100% + 60px));visibility:hidden;pointer-events:none;transition:transform .22s ease,visibility 0s linear .22s}
+.tasks-panel.show{transform:translateX(0);visibility:visible;pointer-events:auto;transition:transform .22s ease,visibility 0s}
+
+/* the setup step stayed visible under the other steps once JS had set display (the browser writes "display: none", base.css only matched "display:none") */
+.ob-setup[style*="display: none"]{display:none!important}
+/* ---- Dec 2026: task states, the "not done" review, the move pop-up ---- */
+.cal-task .task-act{opacity:.75;width:26px;height:26px;flex:none;display:grid;place-items:center;padding:0;border-radius:6px}
+.cal-task .task-act svg{width:14px;height:14px}
+.cal-task .task-act:hover{opacity:1;background:var(--bg3)}
+.cal-task .task-x.on{opacity:1;color:#fff;background:var(--red,#ef4444)}
+.cal-task.missed .task-check{border-color:var(--red,#ef4444)}
+.cal-ev-n.miss{color:var(--red,#ef4444)}
+.cal-chip.tk.mi{border-color:var(--red,#ef4444);color:var(--red,#ef4444)}
+.cal-chip.tk.mi u{border-color:var(--red,#ef4444)}
+.cal-chip.tk.st{opacity:.55}.cal-chip.tk.st b{text-decoration:line-through}
+.cal-dots i.tk.mi{background:var(--red,#ef4444)!important}
+.cal-dots i.tk.st{background:var(--red,#ef4444)!important}
+.rv-head{display:flex;align-items:center;gap:8px;padding:9px 12px 0}
+.rv-head b{flex:1;font-size:13.5px}
+.rv-sub{padding:2px 12px 6px;font-size:11.5px;color:var(--mut);line-height:1.35}
+.rv-later,.rv-more{background:none;border:0;color:var(--mut);font:500 12px var(--font);cursor:pointer;text-decoration:underline;padding:2px 4px}
+.rv-more{display:block;width:100%;padding:8px;text-align:center}
+.rv-bulk{display:flex;align-items:center;gap:8px;padding:6px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.rv-all{display:flex;align-items:center;gap:8px;font:500 12px var(--font);color:var(--mut);flex:1;min-width:0;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.rv-ck{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--ctl,var(--line));padding:0;display:grid;place-items:center;flex:none;background:transparent;cursor:pointer;color:#fff}
+.rv-ck svg{width:11px;height:11px}
+.rv-ck.on{background:var(--accent);border-color:var(--accent)}
+.rv-btns{display:flex;gap:4px;flex:none}
+.rv-btns button{height:26px;padding:0 9px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);border-radius:6px;font:500 12px var(--font);cursor:pointer;white-space:nowrap}
+.rv-btns button:hover{background:var(--bg3)}
+.rv-btns .rv-ic{width:26px;padding:0;display:grid;place-items:center}.rv-btns .rv-ic svg{width:13px;height:13px}
+.rv-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.rv-row .rv-btns{flex:0 0 100%;justify-content:flex-end;box-sizing:border-box;padding-left:26px}
+.rv-row:last-child{border-bottom:0}
+.rv-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.rv-tt{font-size:13px;overflow-wrap:anywhere;line-height:1.3}
+.rv-d{font-size:11px;color:var(--mut)}
+.rs-ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.rs-box{width:min(340px,100%);box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rs-box h3{margin:0;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.rs-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-box button{height:34px;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:8px;font:500 13px var(--font);cursor:pointer;padding:0 12px}
+.rs-box button:hover{background:var(--bg3)}
+.rs-date{display:flex;gap:8px}.rs-date input{flex:1;min-width:0;height:34px;box-sizing:border-box}
+.rs-box .rs-go{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:700}
+.rs-box .rs-x.danger{color:var(--red,#ef4444)}
+.rs-box .rs-cancel{border-color:transparent;background:none;color:var(--mut)}
+
+/* ---- Dec 2026: "What do you make?" has more kinds, PCBs sit under Electronics, the list scrolls ---- */
+.ob-kinds{max-height:min(46vh,400px);overflow-y:auto;padding:2px 6px 2px 2px;margin-right:-6px;align-items:start;scrollbar-width:thin}
+.ob-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ob-cell .ob-kind{width:100%;min-height:78px}
+.ob-cell:first-child{grid-column:1/-1}
+.ob-kind-s,.ob-kind-t{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.ob-kind{padding-right:34px!important}
+.ob-subkind{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--txt);font-size:12px;line-height:1.35;cursor:pointer}
+.ob-subkind b{font-weight:700;font-size:12.5px}
+.ob-subkind span:last-child{min-width:0}
+.ob-subbox{flex:none;width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ctl,var(--line));display:grid;place-items:center;color:#fff}
+.ob-subbox svg{width:10px;height:10px}
+.ob-subkind.on{border-color:var(--accent)}
+.ob-subkind.on .ob-subbox{background:var(--accent);border-color:var(--accent)}
+.ob-subkind.off{opacity:.45;cursor:default}
+
+/* ---- Dec 2026: print labels = a number per part, exact size under "Advanced" ---- */
+#selList .selrow{cursor:default}
+#selList .selrow.on{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.selrow .sqty{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
+.selrow .sqty button{width:28px;height:28px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:6px;font:500 16px/1 var(--font);cursor:pointer}
+.selrow .sqty button:hover{background:var(--bg3)}
+.selrow .sqty input.selqty{width:48px;height:28px;box-sizing:border-box;padding:0;margin:0;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--txt);font:inherit;font-size:13px;-moz-appearance:textfield;appearance:textfield}
+.selrow .sqty input.selqty::-webkit-inner-spin-button,.selrow .sqty input.selqty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.selrow.on .sqty input.selqty{border-color:var(--accent);font-weight:700}
+.lf-adv{margin:0 0 4px}
+.lf-adv>summary{cursor:pointer;font-size:12.5px;color:var(--mut);padding:4px 0;list-style:none;user-select:none}
+.lf-adv>summary::-webkit-details-marker{display:none}
+.lf-adv>summary::before{content:"\25B8";display:inline-block;width:14px}
+.lf-adv[open]>summary::before{content:"\25BE"}
+.lf-adv[open]>summary{margin-bottom:6px}
+
+/* ---- small layout faults found on the way ---- */
+.d2-links{display:inline-flex;gap:14px;align-items:center}
+#tasksPanel:not(.big) #calTitle{font-size:17px;white-space:nowrap;overflow:visible;flex:1 0 auto}
+/* the two links beside the Dashboard date ran together */
+body.on-dash .d2-links button+button{margin-left:14px!important}
+/* label sizes: boxes on the left, a picture of the sheet underneath */
+.lblfit{margin:0 0 12px}
+.lf-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lf-fields label{display:block;margin:0;min-width:0}
+.lf-fields label span{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.lblfit .lf-fields input,.lblfit .lf-fields select{width:100%;box-sizing:border-box;margin:0;padding:7px 9px;font-size:13px}
+.lf-view{display:flex;gap:14px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:6px}
+.lf-sheet{flex:none;width:82px}
+.lf-sheet svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.lf-info{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12.5px;color:var(--mut)}
+.lf-info b{color:var(--txt);font-size:13.5px}
+.lf-info .lf-warn{color:var(--amber)}
+#sheetOverlay #selList{max-height:230px!important}
+/* paper box matches the other boxes */
+.lblfit .lf-fields select{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:5px;height:34px}
+/* nothing but the labels goes on paper: the round button and the dark page edge printed too */
+@media print{
+  html,html body.printing{background:#fff!important}
+  html body.printing>:not(#printArea){display:none!important}
+}
+/* the barcode picture in the label pop-up was far too tall */
+#lpBar svg{display:block;width:100%;height:84px}
+/* ---- fixes from the 4 Dec bug round ---- */
+.tk-steps li.done .task-check{background:var(--green)!important;border-color:var(--green)!important;color:#04210f!important}
+.tk-steps li.done .task-check svg{stroke:#04210f}
+.ob-choice,.ob-choice span{white-space:normal}
+.iconbtn.crbuy-none{visibility:hidden;pointer-events:none}
+@media (max-width:1000px) and (orientation:landscape){#toolbar{flex-wrap:wrap}#toolbar .search{flex:1 1 100%;max-width:none}}
+/* a narrow "Needs attention" box gives its room to the names */
+@container (max-width:430px){.grid.dash2 .dash-t .c-id,.grid.dash2 .dash-t .c-re{display:none}}
+.oi-row .oi-qty{width:78px!important;padding-left:9px!important;padding-right:4px!important}
+.grid.photolist:not(:has(.crow)){gap:16px}
+.buybtn.disabled{background:var(--bg3)!important;color:var(--mut)!important}
+@container (max-width:100px){.card .cfoot .buybtn{font-size:0!important;gap:0}}
+.ccard .cchead .iconbtn{width:38px;height:32px;min-height:32px;flex:none}
+#settingsOverlay .sr-name{font-size:14px;font-weight:600}
+#settingsOverlay #tabList{display:flex;flex-direction:column;gap:6px}
+#settingsOverlay #tabList .listrow button,#settingsOverlay [class^="ng-"] button{height:30px;min-height:30px;padding-top:0!important;padding-bottom:0!important}
+/* a reply that was already waiting shows straight away when the assistant is reopened */
+.ai-msg.bot.pending.pb-resume,.ai-msg.bot.pending.pb-resume *{transition:none!important}
+/* checklist lines up under the task's own text: bar, boxes and the add field share one left edge (checkbox 18 + gap 8) */
+.tk-steps{padding-left:26px}
+.tk-steps ul{border-left:0}
+.tk-steps li{padding-left:0;gap:8px}
+.tk-steps li{align-items:flex-start;line-height:18px}
+.tk-steps li .step-x{margin-top:-2px}
+
+/* ---- Dec 2026: orders delivery list + check-in sheet ---- */
+.ol{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ol-sec{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font:700 11.5px var(--font);letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.ol-sec:first-child{margin-top:0}
+.ol-sec em{font-style:normal;font-weight:600;background:var(--bg3);border-radius:10px;padding:1px 8px;letter-spacing:0}
+.ol-sec.bad{color:var(--red)}.ol-sec.ok{color:var(--green-ink)}
+.ol-more{align-self:center;background:none;border:0;color:var(--mut);text-decoration:underline;font:500 12.5px var(--font);cursor:pointer;padding:6px}
+.orow{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.orow.late{border-color:var(--red)}
+.orow.arr{opacity:.78}
+.orow-th{width:54px;height:54px;flex:none;border-radius:8px;overflow:hidden;background:var(--bg3);display:grid;place-items:center}
+.orow-th img{width:100%;height:100%;object-fit:cover;display:block}
+.orow-ph{color:var(--mut);display:grid;place-items:center}.orow-ph svg{width:22px;height:22px}
+.orow-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.orow-top{display:flex;align-items:baseline;gap:10px;min-width:0}
+.orow-name{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.orow-st{margin-left:auto;flex:none;font:600 12px var(--font);color:var(--mut);white-space:nowrap}
+.orow-st.bad{color:var(--red)}.orow-st.warn{color:var(--amber)}.orow-st.ok{color:var(--green-ink)}
+.orow-sub{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orow-meta{font-size:11.5px;color:var(--mut)}
+.orow-meta b{color:var(--amber);font-weight:600}
+.orow-bar{height:4px;border-radius:2px;background:var(--bg3);overflow:hidden;margin-top:2px}
+.orow-bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.orow-bar.late i{background:var(--redf)}
+.orow-act{display:flex;align-items:center;gap:6px;flex:none}
+.orow-btn,.orow-ic{height:34px;box-sizing:border-box;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:8px;font:600 12.5px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:0 12px;white-space:nowrap}
+.orow-btn svg{width:14px;height:14px}
+.orow-btn:hover,.orow-ic:hover{border-color:var(--ctl);background:var(--bg3)}
+.orow-btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.orow-btn.go:hover{filter:brightness(1.08);background:var(--accent)}
+.orow-ic{width:34px;padding:0}.orow-ic svg{width:15px;height:15px}
+@media (max-width:760px){.orow{flex-wrap:wrap}.orow-act{width:100%;justify-content:flex-end}}
+.ci-box{width:min(520px,100%)}
+.ci-sub{font-size:12.5px;color:var(--mut);margin-top:-4px}
+.ci-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;max-height:min(46vh,380px);overflow-y:auto;scrollbar-width:thin;background:var(--bg)}
+.ci-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ci-row:last-child{border-bottom:0}
+.ci-row.off .ci-n{color:var(--mut);text-decoration:line-through}
+.ci-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ci-n{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-ok{font-size:11.5px;color:var(--green-ink)}.ci-new{font-size:11.5px;color:var(--amber)}
+.ci-t select{height:28px;max-width:100%;box-sizing:border-box;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:6px;font:12.5px var(--font);padding:0 6px}
+.ci-q{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--mut)}
+.ci-q b{min-width:22px;text-align:center;color:var(--txt);font-size:14px}
+.ci-q button{width:26px;height:26px;padding:0;border-radius:6px;font-size:15px;line-height:1;display:grid;place-items:center}
+.ci-foot{display:flex;gap:8px;justify-content:flex-end}
+.ci-foot button{padding:0 16px}
+.ci-foot .rs-go:disabled{opacity:.45;cursor:default}
+
+/* ---- Dec 2026: project page ---- */
+.pp-ov{z-index:80}
+.pp-box{width:min(940px,100%);height:min(640px,90vh);box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.pp-head{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);flex:none}
+.pp-ph{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+.pp-hm{flex:1;min-width:0}
+.pp-hm h2{margin:0;font:700 19px var(--f-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-desc{font-size:12.5px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-prog{height:5px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-top:8px}
+.pp-prog i{display:block;height:100%;background:var(--green);border-radius:3px}
+.pp-pl{font-size:11.5px;color:var(--mut);margin-top:4px}
+.pp-btn{height:34px;box-sizing:border-box;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:8px;font:600 12.5px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;white-space:nowrap;flex:none}
+.pp-btn svg{width:14px;height:14px}
+.pp-btn:hover{border-color:var(--ctl);background:var(--bg3)}
+.pp-btn.ic{width:34px;padding:0}
+.pp-btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent);width:100%}
+.pp-btn.go:disabled{opacity:.45;cursor:default;background:transparent;border-color:var(--line);color:var(--mut)}
+.pp-cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pp-col{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px 18px 16px;gap:10px}
+.pp-col+.pp-col{border-left:1px solid var(--line)}
+.pp-ct{font:700 11.5px var(--font);letter-spacing:.6px;text-transform:uppercase;color:var(--mut);flex:none}
+.pp-ct em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px;color:var(--amber)}
+.pp-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pp-step,.pp-part{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);min-width:0}
+.pp-step:last-child,.pp-part:last-child{border-bottom:0}
+.pp-st{flex:1;min-width:0;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.pp-step.d .pp-st{color:var(--mut);text-decoration:line-through}
+.pp-step .task-check{flex:none}
+.pp-x{width:24px;height:24px;border:0;background:none;color:var(--mut);border-radius:6px;display:grid;place-items:center;padding:0;cursor:pointer;opacity:0}
+.pp-x svg{width:13px;height:13px}
+.pp-step:hover .pp-x,.pp-x:focus-visible{opacity:1}.pp-x:hover{background:var(--bg3);color:var(--red)}
+.pp-empty{padding:18px 14px;color:var(--mut);font-size:13px;text-align:center}
+.pp-add{display:flex;gap:8px;flex:none}
+.pp-add input{flex:1;min-width:0;height:34px;box-sizing:border-box}
+.pp-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pp-pn{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-pid{font-size:11.5px;color:var(--mut)}
+.pp-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp-chip{font:600 11px var(--font);padding:2px 8px;border-radius:10px;background:var(--bg3);color:var(--mut)}
+.pp-chip.ok{color:var(--green-ink)}.pp-chip.warn{color:var(--amber)}.pp-chip.blue{color:var(--accent2)}
+.pp-take{font:600 11px var(--font);padding:2px 9px;height:22px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent2);cursor:pointer}
+.pp-take:hover{background:var(--accent);color:var(--on-accent)}
+.pp-q{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--mut)}
+.pp-q b{min-width:20px;text-align:center;color:var(--txt);font-size:14px}
+.pp-q button{width:26px;height:26px;padding:0;border-radius:6px;font-size:15px;line-height:1;display:grid;place-items:center}
+.pp-q button:disabled{opacity:.35}
+.pp-foot{flex:none}
+@media (max-width:760px){.pp-box{height:92vh}.pp-cols{grid-template-columns:1fr;grid-template-rows:1fr 1fr;overflow:hidden}.pp-col+.pp-col{border-left:0;border-top:1px solid var(--line)}}
+.pp-q button{border:1px solid var(--line);background:var(--bg2);color:var(--txt);cursor:pointer}.pp-q button:hover:not(:disabled){background:var(--bg3)}
+
+/* ---- Dec 2026: expanded calendar = two panes (month left, the day's list right), not a fatter small one ---- */
+/* ---- the - 0 + steppers: glyphs centred in square buttons, whatever the theme or the global button style ---- */
+.selrow .sqty button,.ci-q button,.pp-q button{display:grid!important;place-items:center;text-align:center!important;padding:0!important;width:28px!important;height:28px!important;min-width:0;box-sizing:border-box;font:600 16px/1 var(--font)!important;letter-spacing:0;text-indent:0}
+.selrow .sqty{gap:6px}
+.selrow .sqty input.selqty{width:50px!important;height:28px!important;padding:0!important}
+@media (max-width:480px){.selrow .cs-th+*{min-width:0}.selrow .sqty{gap:3px}.selrow .sqty button{width:26px!important}.selrow .sqty input.selqty{width:40px!important}#sheetOverlay .segbtn{font-size:12px;padding-left:6px;padding-right:6px}.lf-adv label{align-self:start}}
+/* tester fixes */
+.pp-step .task-check.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.pp-step .task-check.on svg{stroke:var(--on-green)}
+.ci-box .rv-ck{height:18px!important;width:18px!important;padding:0}
+.ci-ov{grid-template-columns:minmax(0,1fr)}
+.ci-box{max-width:calc(100vw - 32px)}
+@media (hover:none){.pp-x{opacity:.8}}
+.pp-ov{overscroll-behavior:contain}
+.pp-hm h2,.pp-desc{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-width:760px){.pp-ph{display:none}.pp-head{padding:12px 14px}}
+/* calendar tester fixes */
+.cal-day.sel .cal-n{color:var(--on-accent)!important;background:var(--accent)!important}
+.cal-task .task-x.on{background:var(--redf)!important;color:#fff!important}
+.cal-task.missed,.cal-task.stopped{border-left-color:var(--redf)!important}
+.cal-task.missed .cal-ev-t,.cal-task.stopped .cal-ev-t{color:var(--redf);text-decoration:line-through}
+.cal-task.missed .task-check,.cal-task.stopped .task-check{border-color:var(--redf)!important;cursor:not-allowed}
+.cal-task.missed .tk-steps .task-check{border-color:var(--ctl)!important}
+.cal-task.trace .task-check{display:block;width:18px;height:18px;border:1.5px solid var(--redf);border-radius:4px;flex:none;box-sizing:border-box;cursor:default}
+.cal-task .task-x{opacity:1;border:1px solid var(--line)}
+/* ---- 8 Dec: the not-done review should feel part of the calendar, not a separate box ---- */
+.rv-head b{font-size:13px}
+.rv-sub{display:none}
+.rv-bulk{border-top:0;border-bottom:0;background:transparent!important;padding:2px 12px 4px}
+.rv-row{border-bottom:0!important;padding:5px 12px;gap:10px}
+.rv-row+.rv-row{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.rv-btns button{background:transparent!important;border-color:transparent!important;color:var(--mut)!important;height:26px}
+.rv-btns button:hover{background:var(--bg3)!important;color:var(--txt)!important}
+.rv-bulk .rv-btns button{border-color:var(--line)!important}
+.rv-row{flex-wrap:wrap}
+.rv-row .rv-btns{flex:0 0 100%!important;justify-content:flex-start;padding-left:22px}
+/* round 2 tester fixes */
+.cal-day.sel:not(.today) .cal-n{background:transparent!important;color:var(--txt)!important;box-shadow:inset 0 0 0 2px var(--accent)!important}
+.rv-d{white-space:nowrap}
+.rv-t{min-width:90px}
+#sheetPrintBtn:disabled{cursor:not-allowed}
+@media (max-width:760px){
+.tasks-panel.big #tasksViewCal{overflow-y:auto}
+.tasks-panel.big .cal-main{flex:0 0 auto!important;min-height:auto!important;overflow:visible!important}
+.tasks-panel.big .cal-grid{flex:0 0 auto;grid-auto-rows:44px;min-height:0}
+.tasks-panel.big .cal-daywrap{flex:1 0 auto!important}
+}
+/* ---- 8 Dec: flat and plain, nothing that looks machine-made: no glows, no rainbow or purple gradients ---- */
+.ai-fab{background:var(--accent)!important;box-shadow:none!important}
+.ai-nav-glow{display:none!important}
+.v4-orb{background:var(--accent)!important;box-shadow:none!important}
+.v4-aiorb::before,.v4-aiorb::after{display:none!important}
+.lockicon,.brand .logo{background:var(--accent)!important;box-shadow:none!important}
+.progress>i,.tasks-prog i,.v4-progress i{background:var(--accent)!important}
+/* setup: each picked category lists its starter tabs as plain tick boxes */
+.ob-tabs{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px 2px}
+.ob-tab{display:inline-flex;align-items:center;gap:7px;background:none!important;border:0!important;padding:3px 0!important;color:var(--txt);font:500 12.5px var(--font);cursor:pointer;width:auto!important;height:auto!important}
+.ob-tab .ob-subbox{width:16px;height:16px;flex:none;border:1.5px solid var(--ctl);border-radius:4px;display:grid;place-items:center;box-sizing:border-box}
+.ob-tab.on .ob-subbox{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ob-tab .ob-subbox svg{width:11px;height:11px}
+/* AI: finished changes are small chips; click for the details */
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ai-chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:500 12px var(--font);cursor:pointer}
+.ai-chip svg{width:12px;height:12px;color:var(--green-ink)}
+.ai-chip:hover{background:var(--bg3);border-color:var(--ctl)}
+.ai-pop{width:min(360px,100%)}
+.ai-pop-list{display:flex;flex-direction:column;max-height:50vh;overflow-y:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.ai-pop-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
+.ai-pop-row:last-child{border-bottom:0}
+.ai-pop-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ai-pop-row button{height:26px;padding:0 10px;font-size:12px;flex:none}
+/* auto-update is the first, most visible switch */
+.olrow.major{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 8%,var(--bg2))!important}
+.olrow.major .oltxt b{font-size:15px}
+/* round 3 tester fixes */
+@media (max-width:760px){
+.sidebar{position:static!important;height:auto!important;max-height:none!important}
+.ai-mini-panel,#aiPanel,.ai-panel{width:100vw!important;max-width:100vw!important}
+.set-nav{display:flex!important;flex-direction:row!important;overflow-x:auto;flex-wrap:nowrap;max-height:none!important;height:auto!important;scrollbar-width:thin}
+.set-nav>*{flex:none;white-space:nowrap}.set-nav{width:auto!important;flex:none!important;padding:8px 12px!important}.set-navgroup{display:none}
+.btn-ghost.coadd{white-space:normal;height:auto;min-height:34px}
+}
+.overlay{overflow-x:hidden}
+.ob-subkind{white-space:normal}
+.ob-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.olrow.master:not(.major){border-color:var(--line)!important}
+.ai-pop .rs-cancel{border:1px solid var(--line);text-align:center;width:100%;color:var(--txt)}
+#calcWin{max-height:calc(100vh - 100px);overflow:auto}
+.main{padding-bottom:84px}
+/* round 3 tester fixes (orders and projects) */
+body[data-style="hc"] .orow-btn.go,body[data-style="hc"] .pp-btn.go{background:transparent!important;color:#fff!important;border-color:#a9c9ff!important}
+@media (hover:none){.check .del{opacity:.8!important}}
+.ci-q b{min-width:26px}
+.ci-q span{min-width:42px;text-align:left}
+.ci-t select{width:100%}
+.ci-n{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:480px){.orow-top{flex-wrap:wrap;gap:2px 10px}.orow-st{margin-left:0;flex:0 0 100%}}
+body[data-style="clean-light"] .pp-chip.warn,body[data-style="clean-light"] .orow-st.warn{color:#8a5200}
+body[data-style="clean-light"] .orow-st.bad,body[data-style="clean-light"] .ol-sec.bad{color:#c81e1e}
+/* wide calendar: the month fills the whole left side, no empty strip under it */
+
+.ai-fab:hover{transform:none!important}
+.ai-fab svg{transition:none!important;animation:none!important}
+/* setup screen, 8 Dec: one plain column; a picked category opens its starter tabs inside the same card, nothing overlaps */
+.ob-kinds{grid-template-columns:1fr!important;gap:8px!important}
+.ob-cell{gap:0!important}
+.ob-cell:first-child{grid-column:auto}
+.ob-cell .ob-kind{min-height:0!important}
+.ob-cell.open .ob-kind{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+.ob-cell.open .ob-tabs{border:1px solid var(--accent);border-top:0;border-radius:0 0 12px 12px;padding:10px 14px 12px 52px;background:var(--bg);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.ob-cell.open .ob-kind{border-color:var(--accent)!important}
+.ob-tab{min-width:0;white-space:normal;text-align:left;line-height:1.25}
+@media (max-width:560px){.ob-cell.open .ob-tabs{grid-template-columns:1fr;padding-left:14px}}
+#wnOverlay .wn-list{row-gap:.55em;margin-bottom:1.4em;align-items:start}
+#wnOverlay .wn-list li{line-height:1.3}
+
+/* welcome pop-up: "Pick a look" cards (had no styling, showed as white boxes) */
+.stylegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.styleswatch{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px!important;height:auto!important;background:var(--bg)!important;border:1.5px solid var(--line)!important;border-radius:12px;color:var(--txt)!important;cursor:pointer;font:600 12.5px var(--font)}
+.styleswatch:hover{border-color:var(--ctl)!important}
+.styleswatch.on{border-color:var(--accent)!important}
+.styleswatch .ssw{display:grid;place-items:center;height:44px;border-radius:8px;border:1px solid var(--line)}
+.styleswatch .sdot{width:14px;height:14px;border-radius:50%}
+.styleswatch .ssn{text-align:center;color:var(--txt)}
+@media (max-width:480px){.stylegrid{grid-template-columns:1fr}}
+
+/* tester round, 8 Dec: narrow-screen + contrast fixes */
+@media (max-width:760px){
+  .set-navitem{width:auto!important;white-space:nowrap}
+  .stylerow{flex-wrap:wrap}.stylerow .sr-desc{white-space:normal;min-width:0;flex:1 1 100%}
+  .modal.upd-launch{grid-template-columns:1fr}
+  .modal.upd-launch>*:not(.upd-copy){display:none}
+  .upd-copy{padding:22px}
+  .upd-actions{flex-wrap:wrap}.upd-actions .upd-skip{margin-left:0}
+}
+body[data-style="clean-dark"] #uninstAll,body[data-style="clean-dark"] #unGo,body[data-style="hc"] #uninstAll,body[data-style="hc"] #unGo{color:#000!important}
+.search input,#searchScope{min-width:120px}
+select,option{font-family:inherit}
+.tf-svg,.tf-film{max-width:100%}
+
+/* ---- 10 Dec 2026: "not done" review in its own column left of the calendar (the expanded view is gone) ---- */
+
+/* ---- 10 Dec 2026: card lists use the room the card has, then scroll inside it with no visible bar ---- */
+.cardscroll{flex:1 1 0;min-height:min(var(--need,0px),300px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.cardscroll::-webkit-scrollbar{display:none}
+.cardscroll.more{border-bottom:1px solid var(--line)}
+.grid.compgrid .complist.cardscroll{justify-content:flex-start}
+.grid.compgrid .complist.cardscroll>*{flex:none}
+.pcard .cardscroll{display:flex;flex-direction:column;gap:9px}
+.pcard .cardscroll>*{flex:none}
+.pcard .cardscroll .pcheck.tick{margin:-1px 0}
+.pcard .cardscroll .pcheck span{min-width:0;overflow-wrap:anywhere}
+.pcard .cardscroll .pcheck svg{flex:none}
+
+/* ---- 10 Dec 2026: Dashboard "Needs attention": the Reorder cell is an ordinary table cell, so the row line runs right across
+   (the old list-row rule .grid.dash2 .r in dash2.css also matched it) ---- */
+.grid.dash2 .dash-t td.r{display:table-cell;height:auto;border-bottom:1px solid var(--line)}
+.grid.dash2 .dash-t tr:last-child td.r{border-bottom:0}
+.grid.dash2 .attnblk .dash-t tr:hover td.r{background:var(--bg2)}
+
+/* ---- 10 Dec 2026: order rows in fixed columns: photo | name | status | buttons ---- */
+.ol{container-type:inline-size}
+.orow{display:grid;grid-template-columns:54px minmax(0,1fr) 136px 292px;align-items:center;column-gap:12px}
+.orow-stc{display:flex;justify-content:flex-start;min-width:0}
+.orow-st{margin-left:0;display:inline-flex;align-items:center;height:26px;box-sizing:border-box;padding:0 10px;border:1px solid var(--line);border-radius:6px}
+.orow-st.bad{border-color:var(--red)}.orow-st.warn{border-color:var(--amber)}.orow-st.ok{border-color:var(--green)}
+.orow-act{justify-content:flex-end}
+@container (max-width:760px){
+  .orow{grid-template-columns:54px minmax(0,1fr) auto;row-gap:6px}
+  .orow-th{grid-row:1/3}
+  .orow-main{grid-column:2/4}
+  .orow-stc{grid-column:2;grid-row:2}
+  .orow-act{grid-column:3;grid-row:2;width:auto}
+}
+@container (max-width:480px){
+  .orow-stc{grid-column:2/4}
+  .orow-act{grid-column:1/4;grid-row:3}
+}
+
+/* ---- 10 Dec 2026: filament spools ---- */
+.spools{display:flex;flex-direction:column;gap:4px}
+.sp-top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.sp-top b{color:var(--txt);font-family:var(--mono,"IBM Plex Mono"),monospace;font-weight:600}
+.card .spools button.sp-log{margin-left:auto;height:24px;min-height:0;padding:0 8px;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:6px;font:500 11.5px var(--font);cursor:pointer}
+.card .spools button.sp-log:hover{background:var(--bg3);border-color:var(--accent)}
+.sp-bar{height:4px;border-radius:2px;background:var(--bg3);overflow:hidden}
+.sp-bar i{display:block;height:100%;background:var(--accent)}
+.sp-rest{display:flex;gap:10px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.sp-rest span{overflow:hidden;text-overflow:ellipsis}
+.cr-name.hasg{display:flex!important;align-items:center;gap:8px;min-width:0}
+.cr-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.crow button.sp-pill{flex:none;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;height:24px;min-height:0;min-width:58px;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--mut);font:500 11px var(--mono,"IBM Plex Mono"),monospace;cursor:pointer}
+.sp-pill em{font-style:normal;opacity:.7}
+.sp-pill i{display:block;height:2px;background:var(--bg3);overflow:hidden}
+.sp-pill i b{display:block;height:100%;background:var(--accent)}
+.crow button.sp-pill:hover{color:var(--txt);border-color:var(--accent)}
+body[data-density="compact"] .crow button.sp-pill{height:20px;gap:1px}
+body[data-density="compact"] .card .spools button.sp-log{height:22px}
+.sp-l{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.sp-l select,.sp-l input{height:34px;box-sizing:border-box;width:100%}
+.sp-note{font-size:12.5px;color:var(--amber);line-height:1.4}
+.sp-note:empty{display:none}
+body[data-style="clean-light"] .sp-note{color:#8a5200}
+#spoolBox label>span{font-weight:400;color:var(--mut);font-size:12px}
+#spoolBox[hidden]{display:none}
+.sp-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.sp-row .sp-n{width:70px;flex:none}
+.sp-row input{width:100px!important;height:32px;box-sizing:border-box;flex:none}
+.sp-row .sp-use{margin-left:auto;height:30px;padding:0 10px;font:500 12px var(--font);border-radius:7px;white-space:nowrap}
+.sp-row button.sp-use{border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer}
+.sp-row button.sp-use:hover{background:var(--bg3)}
+.sp-row span.sp-use{display:inline-flex;align-items:center;border:1px solid var(--accent);color:var(--txt);box-sizing:border-box}
+.sp-none{font-size:12.5px;color:var(--mut);padding:2px 0 6px}
+.sp-add{height:32px;font-size:12.5px;margin-top:4px}
+
+/* ---- 10 Dec 2026: yellow in Clean Light. Darkened amber read as brown, so yellow is now a
+   true bright fill with dark text. The dark styles already use bright yellow and are unchanged. ---- */
+body[data-style="clean-light"]{--amber:#eab308}
+body[data-style="clean-light"] :is(.cellsec-p.low .cs-q,.sr-top.miss .sr-kicker,.sr-qty.low,.status.pending,.task-when.late,.crow.low .cr-qty b,.d2-stock .s.low b,.ocard .ostat.warn,.lf-info .lf-warn,.orow-st.warn,.orow-meta b,.ci-new,.pp-ct em,.pp-chip.warn,.sp-note,.ai-note){
+  background:var(--yellow);color:var(--on-yellow);border-color:#d4a90a;border-radius:4px}
+body[data-style="clean-light"] :is(.cellsec-p.low .cs-q,.sr-qty.low,.task-when.late,.crow.low .cr-qty b,.d2-stock .s.low b,.orow-meta b,.ci-new,.pp-ct em){padding:0 5px}
+body[data-style="clean-light"] .stat.warn .n{color:var(--txt)}
+body[data-style="clean-light"] :is(.datawarn .dw-ic,.pbnotif .ic){color:#ca8a04}
+body[data-style="clean-light"] .pbnotif.tone-warn .ic{color:var(--on-yellow)}
+/* Grams: the mono zeros ran together and looked crossed out. */
+.sp-top b,.crow button.sp-pill{font-family:var(--font);font-variant-numeric:tabular-nums}
+/* Incoming orders: room for two rows, not one and a slice. */
+@media (min-height:700px){.grid.dash2>.dash-sec[data-sec="orders"]{min-height:150px}}
+
+/* ---- 10 Dec 2026, second pass: level cards and rows ---- */
+.card .cbody>.qty{margin-top:auto}
+.sp-rest{min-height:15px}
+.crow .cr-name,.crow .cr-name .cr-nm{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25;overflow-wrap:anywhere}
+.crow.crhead .cr-name{display:block}
+.crow .cr-name.hasg .cr-nm{flex:1}
+.crow button.sp-pill{min-width:82px;margin-left:auto}
+.orow-act .orow-btn:not(.go){min-width:116px;justify-content:center}
+.orow-act .orow-addtr{color:var(--mut);background:transparent;border-style:dashed;font-family:var(--font);cursor:pointer}
+.orow-act .orow-addtr:hover{color:var(--txt);border-color:var(--accent)}
+.age-off{opacity:.45;cursor:not-allowed!important}
+/* Six equal slots, so the buttons line up whether or not a row has Buy. */
+.crow .cr-act{gap:2px}
+.crow .cr-act>*{flex:1 1 0;min-width:0;max-width:28px}
+/* Where the narrow list drops Buy, drop its empty slot too. */
+@container pbl (max-width:629px){.grid.compactlist:not(.photolist) .crow .cr-act>.crbuy-none{display:none}}
+@container pbl (max-width:689px){.grid.photolist .crow .cr-act>.crbuy-none{display:none}}
+
+/* ---- 10 Dec 2026: native controls follow the style, so no white boxes in the dark styles ---- */
+body[data-style="clean-dark"],body[data-style="hc"]{color-scheme:dark}
+body[data-style="clean-light"]{color-scheme:light}
+.rs-box select,.rs-box input{width:100%;box-sizing:border-box;height:36px;min-height:0;padding:0 10px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;font:500 13px var(--font)}
+.rs-box select:focus,.rs-box input:focus{border-color:var(--accent);outline:none}
+.rs-box input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.rs-box input[type=number]::-webkit-inner-spin-button,.rs-box input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* A blue button stays blue under the pointer (it was turning dark with dark text). */
+.rs-box button.rs-go:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#0b1220;filter:brightness(1.1)}
+body[data-style="hc"] .rs-box button.rs-go,body[data-style="hc"] .rs-box button.rs-go:hover{background:var(--bg3);border-color:var(--accent);color:var(--txt)}
+.cal-task .task-act[data-tres]:has(span){width:auto;display:inline-flex;align-items:center;gap:5px;padding:0 9px;opacity:1;font:500 12px var(--font);border:1px solid var(--line);color:var(--txt)}
+
+/* ---- 10 Dec 2026: findings of the bug hunt ---- */
+/* Ticked boxes and chosen chips keep their blue under the pointer. */
+.rs-box button.rv-ck.on:hover,.rs-box .rv-ck.on:hover{background:var(--accent);border-color:var(--accent);filter:brightness(1.1)}
+.pstepchip.on,.pstepchip.on:hover{background:var(--accent);border-color:var(--accent);color:#0b1220}
+.pstepchip.on .num{background:rgba(11,18,32,.18);color:#0b1220}
+#fDetails .row{margin-top:10px}
+#filterPop{max-height:min(560px,calc(100vh - 220px));overflow-y:auto;overflow-x:hidden}
+#filterPop .segbtn{padding-left:10px;padding-right:10px}
+.stats{row-gap:4px}
+.stats .valeye,.stats [data-valeye]{align-self:center}
+.grid.dash2 .dash-t td.c-where{max-width:150px}
+/* Long places and names wrap onto a second line; the place column keeps a readable width. */
+@media (max-width:1700px){.grid.dash2 .dash-t td.c-where{width:118px;min-width:118px;white-space:normal;line-height:1.25;overflow-wrap:break-word}
+.grid.dash2 .dash-t td.c-name{white-space:normal;line-height:1.25;overflow-wrap:anywhere}}
+/* The Reorder heading stays with its buttons, so the header line runs the whole way across. */
+.grid.dash2 .dash-t th.c-re{display:table-cell}
+@media (max-height:700px){
+  .tasks-panel .cal-grid{grid-auto-rows:30px!important}
+  .tasks-panel .cal-add{padding-top:6px;padding-bottom:8px;gap:4px}
+}
+/* Very narrow Needs attention: the name matters more than the drawer. */
+@container (max-width:330px){.grid.dash2 .dash-t .c-where{display:none}}
+@container (max-width:330px){.grid.dash2 .dash-t .num{display:none}}
+@media (max-width:1000px){.stats{column-gap:12px!important}}
+@media (max-height:700px){
+  .tasks-panel .cal-add input:not([type=checkbox]):not([type=radio]),.tasks-panel .cal-add select{height:30px!important;min-height:0;padding-top:0;padding-bottom:0}
+  .tasks-panel .cal-add .cal-add-main button.btn-primary,.tasks-panel .cal-add #calEvAdd{height:30px;min-height:30px}
+  .tasks-panel .cal-add-main input[type=text]{height:30px}
+}
+@media (max-height:700px){.tasks-panel #calEvRepeat{padding-top:0;padding-bottom:0}}
+
+/* ---- 10 Dec 2026: long names wrap in the calendar and upcoming list ---- */
+.cal-task .cal-ev-t,.cal-ev .cal-ev-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.3}
+.cal-task .cal-ev-body,.cal-ev .cal-ev-body{min-width:0}
+.ai-code{white-space:pre;overflow-x:auto;max-width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;font:12px var(--mono,"IBM Plex Mono"),monospace}
+/* Calculator in a small window: the title and close button stay put, only the body scrolls. */
+.calcwin.show{display:flex;flex-direction:column;max-height:calc(100vh - 100px);overflow:hidden}
+.calcwin .calc-head{flex:none}
+.calcwin .mbody{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.calcwin .mbody>*{flex-shrink:0}
+
+/* 19 Dec (bugs 23 and 40): notices sit bottom-left, clear of the toolbar, filters and the calendar panel, and wait while a window (item editor, tour, settings...) is open */
+html body #pbNotifyStack.pbnstack{top:10px!important;bottom:auto!important;right:16px!important;left:auto!important;flex-direction:column!important;align-items:flex-end!important;width:340px;max-width:calc(100vw - 32px);gap:8px}
+/* 19 Dec: notices are back at the top right (under the toolbar); they only wait while the item editor, the tour or the setup screen is open */
+body:has(#overlay.show) #pbNotifyStack.pbnstack,body:has(#wnOverlay.show) #pbNotifyStack.pbnstack,body:has(#onboardOverlay.show) #pbNotifyStack.pbnstack{visibility:hidden}
+
+/* ---- 19 Dec 2026: Dashboard (bugs 13, 41, 45) ---- */
+.grid.dash2.nomap .mapblk{display:none}
+/* a long name takes two lines at most, then "…" (the full name is in the row's tooltip) */
+.grid.dash2 .dash-t td.c-name .clip2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.grid.dash2>.dash-sec h2 .d2more{flex:none;margin-left:auto;color:var(--mut);font-size:12px;font-weight:400}
+.grid.dash2>.dash-sec h2 .d2more+.d2all{margin-left:12px}
+/* "Runs out first" and its friends wrap by whole item onto a second line instead of being cut in the middle */
+.grid.dash2 .d2-run{flex-wrap:wrap;white-space:normal;row-gap:2px;max-height:2.7em;overflow:hidden}
+.grid.dash2 .d2-run .clip,.grid.dash2 .d2-run>.mut:not(.lbl):not(.ck){white-space:nowrap;max-width:100%}
+/* In a short window the Dashboard scrolls like any page, with cards tall enough for a few whole rows, instead of squeezing every card to a sliver */
+@media (max-height:699px){
+  body.on-dash .main{overflow-y:auto;overflow-x:hidden}
+  body.on-dash .main>#grid{flex:none;min-height:auto}
+  body.on-dash .grid.dash2{grid-template-rows:auto!important;grid-auto-rows:minmax(190px,auto);overflow:visible}
+}
+
+/* ---- 19 Dec 2026: order editor and lists (bugs 39, 43, 46) ---- */
+.oi-row .oi-price{min-width:112px}
+.oi-row.oi-extra .oi-x{flex:1 1 150px;min-width:150px;text-overflow:ellipsis}
+.oi-row .oi-link{min-width:160px}
+/* a part's place shows the drawer and the section, wrapping to a second line instead of cutting the section off */
+.crow .cr-loc{white-space:normal;line-height:1.25;overflow-wrap:anywhere;align-items:flex-start}
+.crow .cr-loc svg{margin-top:2px}
+/* the round assistant button no longer sits on the last row's buttons: there is always room to scroll a row clear of it (bug 42) */
+body:not(.on-dash) .main{padding-bottom:96px}
+
+/* ---- 19 Dec 2026: setup screen fits the default window (bug 48) ---- */
+.ob-modal.ob-wide{max-height:calc(100vh - 20px);display:flex;flex-direction:column;overflow:hidden}
+.ob-modal.ob-wide>.ob-body{overflow-y:auto;min-height:0}
+@media (max-height:900px){
+  .ob-modal.ob-wide>.ob-body{padding:18px 26px 14px}
+  .ob-wide .welcome-logo img{width:40px;height:40px}
+  .ob-wide .welcome-logo{margin-bottom:4px}
+  .ob-wide .welcome-title{font-size:22px;margin:2px 0}
+  .ob-wide .welcome-sub{margin:4px 0 8px;font-size:13px;line-height:1.4}
+  .ob-wide .ob-setup-l .ob-kind,.ob-wide .ob-setup-l label,.ob-wide .ob-setup-l .ob-opt{padding-top:9px!important;padding-bottom:9px!important}
+  .ob-wide .ob-setup-l>*{margin-top:0}
+  .ob-wide .ob-setup-l .ob-opts,.ob-wide .ob-setup-l .ob-kinds{gap:8px;margin-top:8px}
+  .ob-wide .ob-setup-r{min-height:0}
+}
+@media (max-height:900px){
+  .ob-wide .olblock{gap:6px}
+  .ob-wide .olrow{padding:8px 12px;gap:12px}
+  .ob-wide .olrow .oltxt{gap:2px}
+  .ob-wide .olrow .oltxt span{font-size:12px;line-height:1.3}
+}
+
+/* ---- 19 Dec 2026: the item editor fades out like it fades in (bug 49) ---- */
+#overlay.closing{animation:pbOvOut .17s ease forwards;pointer-events:none}
+#overlay.closing .modal{animation:pbModOut .17s ease forwards}
+@keyframes pbOvOut{to{opacity:0}}
+@keyframes pbModOut{to{transform:scale(.97) translateY(8px);opacity:0}}
+
+/* 19 Dec: the X on a notice is always visible (it only showed on hover); notices move left of the open calendar panel so they never cover it */
+.pbnotif .pbx{opacity:.85;background:var(--bg3);color:var(--txt)}
+.pbnotif .tx{padding-right:22px}
+body:has(#tasksPanel.show) #pbNotifyStack.pbnstack{right:356px!important}
+
+/* 24 Dec: buttons that share a row with a text box in the item editor are the same height as the box (Add a pack, Location) */
+#overlay .row>div>.btn-ghost{min-height:42px}
+#packRow{margin-top:10px!important}
+#overlay .row{gap:14px}
+#overlay select.full{height:42px;padding-top:0;padding-bottom:0}
+/* 24 Dec: order and BOM lines, every box in a row is the same height */
+.oitem .oi-row input:not([type=checkbox]),.oitem .oi-row select{height:36px;padding-top:0;padding-bottom:0;font-size:13px}

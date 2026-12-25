@@ -1,0 +1,141 @@
+/* Calendar redesign (Nov 2026): the panel is the calendar. Flat, 1px lines, no shadows on cells. */
+.tasks-tabs,#tasksViewTasks{display:none!important}
+.tasks-head{padding:12px 16px}
+.tasks-head h2{font-family:var(--f-head);font-weight:600;font-size:15px;letter-spacing:0}
+#tasksViewCal{min-height:0}
+.cal-main{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.cal-head{padding:12px 14px 8px;gap:4px}
+.cal-title{font-family:var(--f-head);font-size:20px;font-weight:400;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cal-title b{font-weight:600}
+.cal-nav{border-radius:6px;color:var(--txt);border:1px solid var(--line);width:28px;height:28px;flex-shrink:0}
+.cal-nav:hover{background:var(--bg3)}
+.cal-nav.cal-bigbtn{margin-left:6px}
+.cal-nav svg{width:16px;height:16px}
+.cal-todaybtn{margin:0;padding:0 10px;height:28px;font-size:12px;border-radius:6px;white-space:nowrap}
+.cal-dow{padding:0 14px;font-size:10.5px;gap:0;color:var(--mut);margin-bottom:4px}
+.cal-dow span{text-align:center}
+.cal-dow span:nth-child(6),.cal-dow span:nth-child(7){opacity:1}
+.cal-grid{flex:1 1 0;min-height:150px;overflow:hidden;padding:0 14px 10px;gap:0;box-sizing:border-box}
+.cal-day{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;height:auto;min-width:0;min-height:0;overflow:hidden;
+  padding:3px 2px 2px;border-radius:0;background:transparent;border:0;border-top:1px solid var(--line);border-left:1px solid var(--line);color:var(--txt);text-align:left;cursor:pointer;font:inherit}
+.cal-day:nth-child(7n){border-right:1px solid var(--line)}
+.cal-grid .cal-day:nth-last-child(-n+7){border-bottom:1px solid var(--line)}
+.cal-day:hover{background:var(--bg3)}
+.cal-day.sel{background:var(--bg3)}
+.cal-day.other{opacity:1}
+.cal-day.other .cal-chip{opacity:.55}
+.cal-day .cal-n{width:auto;height:auto;min-width:20px;padding:1px 3px;border-radius:4px;display:block;align-self:flex-start;font-size:11.5px;line-height:1.25;font-weight:500;box-shadow:none!important;background:transparent!important;color:var(--txt)}
+.cal-day.other .cal-n{color:var(--mut);opacity:.6;font-weight:400}
+.cal-day.today .cal-n{font-weight:800;color:var(--accent2)!important;outline:1px solid var(--accent);outline-offset:-1px}
+.cal-chips{display:flex;flex-direction:column;gap:2px;min-height:0;min-width:0}
+.cal-chip{display:flex;align-items:center;gap:3px;height:16px;padding:0 3px;border-radius:3px;font-size:10.5px;line-height:16px;white-space:nowrap;overflow:hidden;min-width:0;flex-shrink:0}
+.cal-chip[hidden],.cal-more[hidden]{display:none}
+.cal-chip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.cal-chip i{font-style:normal;font-size:9.5px;color:var(--mut);display:none;flex-shrink:0}
+.cal-chip.ev{background:var(--bg);border-left:3px solid var(--evc,var(--accent));color:var(--txt)}
+.cal-chip.tk{background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.cal-chip.tk u{width:7px;height:7px;border:1px solid var(--ctl);border-radius:2px;flex-shrink:0}
+.cal-chip.tk.dn u{background:var(--green);border-color:var(--green)}
+.cal-chip.tk.dn b{text-decoration:line-through;opacity:.7}
+.cal-more{font-size:10px;color:var(--mut);padding:0 3px;white-space:nowrap;line-height:12px}
+.cal-day.sel .cal-chip.ev,.cal-day.sel .cal-chip.tk,.cal-day:hover .cal-chip.ev,.cal-day:hover .cal-chip.tk{background:var(--bg2)}
+.cal-day:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-daywrap{flex:0 1 auto;min-height:0;margin-top:0;border-top:1px solid var(--line)}
+.cal-daytitle{padding:9px 16px 4px;font-family:var(--f-head);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-events{flex:0 1 auto;min-height:36px;max-height:150px;padding:0 14px 6px;gap:3px}
+.cal-ev,.cal-task{border-radius:6px;padding:6px 8px;gap:8px;align-items:center;background:var(--bg)}
+.cal-ev{border-left:3px solid var(--evc,var(--accent))}
+.cal-ev-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;font-size:13px}
+.cal-ev-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;font-size:11.5px}
+.cal-ev-time{min-width:52px;padding-top:0;font-size:11.5px}
+.cal-task .task-edit{cursor:text}
+.cal-task .task-check{width:18px;height:18px;border-radius:4px;border-width:1.5px}
+.cal-task .task-check svg{width:11px;height:11px}
+.cal-ev .task-del,.cal-task .task-del{opacity:.55}
+.cal-ev:hover .task-del,.cal-task:hover .task-del{opacity:1}
+.cal-sec{padding:4px 2px 1px;font-size:10.5px}
+.cal-add{padding:8px 14px 12px;gap:5px}
+.cal-add .seg{align-self:flex-start}
+.cal-sw:hover{transform:none}
+/* expanded view: overlay over the main area, calendar left, day column right */
+.tasks-panel.big{top:20px;bottom:20px;left:20px;right:20px;width:auto;max-width:none;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.tasks-panel.big #tasksViewCal{flex-direction:row}
+.tasks-panel.big .cal-main{flex:1 1 auto;min-width:0}
+.tasks-panel.big .cal-head{padding:12px 18px 8px}
+.tasks-panel.big .cal-title{font-size:24px}
+.tasks-panel.big .cal-dow{padding:0 18px}
+.tasks-panel.big .cal-grid{padding:0 18px 16px}
+.tasks-panel.big .cal-day{padding:4px 4px 3px}
+.tasks-panel.big .cal-day .cal-n{font-size:12.5px;padding:1px 5px}
+.tasks-panel.big .cal-chip{height:18px;line-height:18px;font-size:11.5px;padding:0 5px}
+.tasks-panel.big .cal-chip i{display:inline}
+.tasks-panel.big .cal-chip.tk u{width:9px;height:9px}
+.tasks-panel.big .cal-more{font-size:11px;line-height:14px}
+.tasks-panel.big .cal-daywrap{flex:0 0 360px;width:360px;border-top:0;border-left:1px solid var(--line);margin:0;display:flex;flex-direction:column}
+.tasks-panel.big .cal-events{flex:1 1 auto;max-height:none;overflow-y:auto}
+@media (max-width:760px){.tasks-panel.big{top:0;bottom:0;left:0;right:0;border-radius:0}.tasks-panel.big #tasksViewCal{flex-direction:column}.tasks-panel.big .cal-daywrap{flex:0 1 auto;width:auto;border-left:0;border-top:1px solid var(--line)}}
+@media (max-height:640px){.tasks-panel.big{top:8px;bottom:8px}.cal-events{max-height:110px}}
+/* today's progress (Nov 2026) */
+.cal-prog{padding:0 14px 8px}
+.tasks-panel.big .cal-prog{padding:0 18px 8px}
+.cal-prog-t{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-bottom:4px;white-space:nowrap}
+.cal-prog-t span:first-child{color:var(--txt)}
+.cal-prog-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.cal-prog-bar i{display:block;height:100%;width:0;background:var(--accent)!important;transition:width .25s ease}
+.cal-prog.none .cal-prog-bar{display:none}
+/* confetti + OS notification settings are gone (keys kept) */
+div:has(> .ckrow > #setConfetti),.ckrow:has(#setNotifyOs){display:none!important}
+/* in-app notices: bottom left of the main area (sidebar is 260px), narrow, max 2, newest at the bottom */
+#pbNotifyStack.pbnstack{top:auto!important;right:auto!important;left:276px!important;bottom:16px!important;width:320px;max-width:calc(100vw - 292px);flex-direction:column-reverse;align-items:stretch;gap:8px}
+.pbnotif{max-width:none!important;width:100%;box-sizing:border-box}
+.pbnotif .t,.pbnotif .m{overflow:hidden;text-overflow:ellipsis}
+.pbnotif .m{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pbnbar{justify-content:flex-end;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 12px;margin-top:-4px}
+.pbnlink{background:none;border:0;padding:0 2px;font:500 11.5px var(--font);color:var(--mut);text-decoration:underline;cursor:pointer}
+.pbnlink:hover{color:var(--txt)}
+/* Nov 2026: the side-panel month keeps the round look of the installed app: no cell borders,
+   centred numbers, small dots under each date, today = filled blue circle. */
+.cal-dots{display:none}
+.tasks-panel:not(.big) .cal-grid{gap:2px;padding:0 12px 8px}
+.tasks-panel:not(.big) .cal-day{align-items:center;justify-content:flex-start;gap:3px;padding:3px 0 2px;border:0!important;border-radius:8px}
+.tasks-panel:not(.big) .cal-chips,.tasks-panel:not(.big) .cal-more{display:none}
+.tasks-panel:not(.big) .cal-dots{display:flex;gap:3px;height:5px;justify-content:center}
+.tasks-panel:not(.big) .cal-dots i{width:5px;height:5px;border-radius:50%;background:var(--accent2)}
+.tasks-panel:not(.big) .cal-dots i.tk{background:var(--green)}
+.tasks-panel:not(.big) .cal-dots i.dn{opacity:.4}
+.tasks-panel:not(.big) .cal-day .cal-n{align-self:center;width:26px;height:26px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:12.5px;line-height:1;outline:0!important}
+.tasks-panel:not(.big) .cal-day.today .cal-n{background:var(--accent)!important;color:#0b1220!important;font-weight:800}
+.tasks-panel:not(.big) .cal-day.other .cal-n{opacity:.4}
+.tasks-panel:not(.big) .cal-dow span:nth-child(6),.tasks-panel:not(.big) .cal-dow span:nth-child(7){opacity:.55}
+.tasks-panel:not(.big) .cal-dow{padding:0 12px}
+.tasks-panel:not(.big) .cal-prog{padding:0 14px 6px}
+/* expanded: lighter lines, same today circle */
+.tasks-panel.big .cal-day{border-color:color-mix(in srgb,var(--line) 55%,transparent)}
+.tasks-panel.big .cal-day.today .cal-n{background:var(--accent)!important;color:#0b1220!important;outline:0;border-radius:50%;min-width:22px;text-align:center}
+.cal-day.sel .cal-n{box-shadow:none}
+
+/* compact add form: [Task|Event] [input] [Add] on one row, extras under it */
+.cal-add{padding:8px 14px 12px;gap:6px}
+.cal-add-main{display:flex;gap:6px;align-items:stretch}
+.cal-add-main .seg{margin:0;align-self:stretch;flex-shrink:0}
+.cal-add-main .segbtn{padding:0 9px;font-size:12px;height:100%}
+.cal-add-main input[type=text]{flex:1;min-width:0;height:36px;box-sizing:border-box}
+.cal-add .cal-add-main button.btn-primary,.cal-add #calEvAdd{height:36px;min-height:36px;padding:0 16px;flex:0 0 auto;font-size:13px;line-height:1;border-radius:8px;
+  background:var(--accent)!important;color:#0b1220!important;border:1px solid var(--accent)!important;font-weight:700}
+.cal-add-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cal-add-row:empty{display:none}
+.cal-add-row .cal-repeat{flex:0 0 auto;font-size:12px}
+.cal-add-row input[type=time]{height:32px;box-sizing:border-box}
+/* side panel: month grid keeps a fixed height, the day list takes the rest */
+.tasks-panel:not(.big) .cal-main{flex:0 0 auto}
+.tasks-panel:not(.big) .cal-grid{flex:0 0 auto;min-height:0;grid-template-rows:none!important;grid-auto-rows:44px}
+.tasks-panel:not(.big) .cal-daywrap{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.tasks-panel:not(.big) .cal-events{flex:1 1 0;max-height:none;min-height:40px;overflow-y:auto}
+.tasks-panel:not(.big) .cal-add{flex:0 0 auto}
+@media (max-height:700px){
+  .tasks-panel:not(.big) .cal-grid{grid-auto-rows:35px}
+  .tasks-panel:not(.big) .cal-day{padding:1px 0;gap:1px}
+  .tasks-panel:not(.big) .cal-day .cal-n{width:22px;height:22px;font-size:12px}
+  .tasks-panel:not(.big) .cal-head{padding-top:8px}
+  .tasks-head{padding:8px 16px}
+}

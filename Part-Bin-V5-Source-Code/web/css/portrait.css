@@ -1,0 +1,37 @@
+/* =====================================================================
+   Parts Bin, vertical (portrait) screens (4 Dec 2026).
+   Applies on its own whenever the window is taller than it is wide, e.g. a
+   monitor turned on its side. Landscape windows are not touched.
+   ===================================================================== */
+@media (orientation:portrait) and (min-width:600px){
+  /* the sidebar becomes a slim rail: picture with its name underneath */
+  .sidebar{width:94px!important;min-width:94px;max-width:94px;padding:10px 5px 8px;--row:54px}
+  body[data-density="compact"] .sidebar{--row:48px}
+  .sidebar .brand{flex-direction:column;gap:4px;padding:2px 0 8px;text-align:center}
+  .sidebar .brand .bname{display:none}
+  .sidebar .brand .bsub{font-size:11px}
+  .sidebar .navtab,body:not([data-density="compact"]) .sidebar .navtab,body[data-density="compact"] .sidebar .navtab{flex-direction:column;justify-content:center;gap:4px;padding:0 1px;font-size:10.5px}
+  .sidebar .navtab svg,body:not([data-density="compact"]) .sidebar .navtab svg,body[data-density="compact"] .sidebar .navtab svg{width:20px;height:20px}
+  .sidebar .navtab .lbl{flex:none;max-width:100%;line-height:13px;text-align:center}
+  .sidebar .navtab .cnt{display:none}
+  .sidebar .navgh{font-size:0;line-height:0;padding:0;margin:6px 12px;border-top:1px solid var(--line)}
+
+  /* list pages: search gets its own full row, so it is never squeezed */
+  #toolbar{flex-wrap:wrap}
+  #toolbar .search{flex:1 1 100%;max-width:none}
+
+  /* one storage unit per row, so drawer names have room to be read */
+  .grid.compgrid{grid-template-columns:minmax(0,1fr)!important}
+
+  /* Dashboard: one column down the screen (the rows are set in 50-dash2.js) */
+  .grid.dash2{gap:20px}
+  .grid.dash2 .dash-t td.c-where{max-width:230px}
+  /* room for the round button under the last box */
+  body.on-dash .main{padding-bottom:84px!important}
+
+  /* big calendar: month on top, the chosen day underneath */
+  .tasks-panel.big{top:10px;bottom:10px;left:10px;right:10px}
+  .tasks-panel.big #tasksViewCal{flex-direction:column}
+  .tasks-panel.big .cal-main{flex:3 1 0;min-height:0}
+  .tasks-panel.big .cal-daywrap{flex:2 1 0;width:auto;min-height:0;border-left:0;border-top:1px solid var(--line)}
+}

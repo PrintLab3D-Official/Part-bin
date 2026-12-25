@@ -1,0 +1,87 @@
+/* Nov 2026: labels, buttons and headings never wrap; user text clips with an ellipsis (full text in a title). Sentences (hints, help text, dialog messages) wrap normally. */
+button,.btn-primary,.btn-ghost,.iconbtn,.navtab,.chip,.pill,.badge,th,select,summary,.tabs button,.seg button,.cr-st,.crhead>span{white-space:nowrap}
+button,.btn-primary,.btn-ghost{min-width:0;max-width:100%}
+header h1,header .sub,.bh h2,.bh h3,.blk>h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header>div,.hbtns,.row>*,.bar>*{min-width:0}
+.clip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer>span{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#compSyncHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.card .name,.card .nm,.card .title,.card .loc,.card .meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---- list rows: the Name column is the widest and shrinks LAST. Columns drop by the list's own width, not the window's. ---- */
+.grid.compactlist{container-type:inline-size;container-name:pbl}
+.crow>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cr-qty,.crow .cr-price,.crow .cr-id,.crow .cr-act{overflow:visible;text-overflow:clip}
+.crow .cr-lcsc{font-variant-numeric:tabular-nums}
+.crow.crhead>span{text-transform:none;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.grid.compactlist .crow{--th:20px;--act:182px}
+.grid.photolist .crow{--th:80px}
+.grid.compactlist .crow .cr-price,.grid.compactlist .crow .cr-lcsc,.grid.compactlist .crow .cr-id{display:block}
+.grid.compactlist .crow .cr-loc{display:block}
+.crow .cr-loc svg{display:inline-block;vertical-align:-2px;margin-right:4px}
+/* settings nav fits without scrolling */
+.set-nav{padding-top:14px;padding-bottom:14px;gap:1px}
+.set-navitem{padding:8px 12px;font-size:14px;white-space:nowrap}
+@media (max-height:900px){.set-navitem{padding:7px 12px}}
+/* "Where is it stored?": whole dialog fits the window, only the position grid scrolls */
+#placeOverlay .modal{max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+#placeOverlay .mbody{overflow-y:auto;min-height:0}
+#placeGrid{max-height:30vh;overflow-y:auto}
+.grid.compactlist:not(.photolist) .crow{grid-template-columns:var(--th) 76px minmax(260px,1.5fr) 100px minmax(110px,1fr) 66px 116px var(--act)}
+@container pbl (max-width:1029px){.grid.compactlist:not(.photolist) .crow{grid-template-columns:var(--th) 76px minmax(260px,2.2fr) minmax(100px,1fr) 116px var(--act)}.grid.compactlist:not(.photolist) .crow .cr-price{display:none}.grid.compactlist:not(.photolist) .crow .cr-lcsc{display:none}}
+@container pbl (max-width:829px){.grid.compactlist:not(.photolist) .crow{grid-template-columns:var(--th) 76px minmax(260px,1fr) 116px var(--act)}.grid.compactlist:not(.photolist) .crow .cr-price{display:none}.grid.compactlist:not(.photolist) .crow .cr-lcsc{display:none}.grid.compactlist:not(.photolist) .crow .cr-loc{display:none}}
+@container pbl (max-width:717px){.grid.compactlist:not(.photolist) .crow{grid-template-columns:var(--th) minmax(260px,1fr) 116px var(--act)}.grid.compactlist:not(.photolist) .crow .cr-price{display:none}.grid.compactlist:not(.photolist) .crow .cr-lcsc{display:none}.grid.compactlist:not(.photolist) .crow .cr-loc{display:none}.grid.compactlist:not(.photolist) .crow .cr-id{display:none}}
+@container pbl (max-width:629px){.grid.compactlist:not(.photolist) .crow{grid-template-columns:var(--th) minmax(140px,1fr) 116px var(--act)}.grid.compactlist:not(.photolist) .crow .cr-price{display:none}.grid.compactlist:not(.photolist) .crow .cr-lcsc{display:none}.grid.compactlist:not(.photolist) .crow .cr-loc{display:none}.grid.compactlist:not(.photolist) .crow .cr-id{display:none}.grid.compactlist:not(.photolist) .crow{--act:154px}.grid.compactlist:not(.photolist) .crow .crbuy{display:none}}
+.grid.photolist .crow{grid-template-columns:var(--th) 76px minmax(260px,1.5fr) 100px minmax(110px,1fr) 66px 116px var(--act)}
+@container pbl (max-width:1089px){.grid.photolist .crow{grid-template-columns:var(--th) 76px minmax(260px,2.2fr) minmax(100px,1fr) 116px var(--act)}.grid.photolist .crow .cr-price{display:none}.grid.photolist .crow .cr-lcsc{display:none}}
+@container pbl (max-width:889px){.grid.photolist .crow{grid-template-columns:var(--th) 76px minmax(260px,1fr) 116px var(--act)}.grid.photolist .crow .cr-price{display:none}.grid.photolist .crow .cr-lcsc{display:none}.grid.photolist .crow .cr-loc{display:none}}
+@container pbl (max-width:777px){.grid.photolist .crow{grid-template-columns:var(--th) minmax(260px,1fr) 116px var(--act)}.grid.photolist .crow .cr-price{display:none}.grid.photolist .crow .cr-lcsc{display:none}.grid.photolist .crow .cr-loc{display:none}.grid.photolist .crow .cr-id{display:none}}
+@container pbl (max-width:689px){.grid.photolist .crow{grid-template-columns:var(--th) minmax(140px,1fr) 116px var(--act)}.grid.photolist .crow .cr-price{display:none}.grid.photolist .crow .cr-lcsc{display:none}.grid.photolist .crow .cr-loc{display:none}.grid.photolist .crow .cr-id{display:none}.grid.photolist .crow{--act:154px}.grid.photolist .crow .crbuy{display:none}.grid.photolist .crow{--th:56px}}
+.grid.photolist .crow .cr-thumb{width:var(--th);height:calc(var(--th)*.75)}
+@media (max-height:700px){.set-nav{padding-top:6px;padding-bottom:6px;gap:0}.set-navitem{padding:4px 12px;font-size:13.5px;line-height:18px}.set-navgroup{padding:8px 12px 2px;font-size:11px}}
+/* cards view: chips may not stretch a card wider than its neighbours (nowrap chips made one card ~600px) */
+.grid:not(.compactlist)>.card,.card{min-width:0}
+.card .ptag,.card .chip,.card .pill,.card .badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* status-line eye sits at the right end whatever is shown */
+.stats .stat.valstat{margin-left:auto}
+/* Compact density is genuinely tighter on the new dashboard too */
+body[data-density="compact"] .grid.dash2{gap:18px 32px}
+body[data-density="compact"] .grid.dash2 .r{height:31px}
+body[data-density="compact"] .grid.dash2 .attnblk{padding:10px 14px 4px}
+body[data-density="compact"] .d2-stock .big{font-size:28px}
+body[data-density="compact"] .d2-stock{gap:22px}
+
+/* ---- Density (21 Nov): the UI felt too big. Comfortable is a little smaller than before, Compact is clearly tighter. ---- */
+body:not([data-density="compact"]) h1#greeting{font-size:24px}
+body:not([data-density="compact"]) .cname{font-size:15px}
+body:not([data-density="compact"]) :is(header,.hbtns,.toolbar) :is(button,.btn-primary,.btn-ghost){min-height:0!important;height:36px!important;padding-top:0!important;padding-bottom:0!important}
+body[data-density="compact"]{font-size:13px}
+body[data-density="compact"] h1#greeting{font-size:22px}
+body[data-density="compact"] .cname{font-size:14px}
+body[data-density="compact"] :is(header,.hbtns,.toolbar) :is(button,.btn-primary,.btn-ghost){min-height:0!important;height:33px!important;padding:0 11px!important;font-size:13px!important}
+body[data-density="compact"] .grid.photolist .crow{--th:64px;min-height:70px!important;padding-top:3px!important;padding-bottom:3px!important}
+body[data-density="compact"] .grid.photolist .crow .cr-thumb{width:64px!important;height:48px!important}
+body[data-density="compact"] .grid.compactlist:not(.photolist) .crow{min-height:28px!important}
+body[data-density="compact"] .grid:not(.compactlist):not(.dash2):not(.dash){gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+body[data-density="compact"] .card .cimg,body[data-density="compact"] .card .thumb,body[data-density="compact"] .card .cphoto{max-height:140px!important;height:140px!important}
+body[data-density="compact"] .main{padding:14px 20px 14px}
+
+#settingsOverlay>.modal{height:min(90vh,780px)}
+
+/* search scope select, sits inside the search bar at its right end */
+.search{position:relative}
+.search-scope{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:26px;padding:0 22px 0 8px;font-size:12px;color:var(--mut);background-color:var(--bg2);border:1px solid var(--line);border-radius:3px;cursor:pointer;max-width:130px}
+.search input[type=text]#search{padding-right:140px !important}
+
+/* the password field's own "show" eye is black by default; make it readable on the dark styles */
+body:not([data-style="clean-light"]) input[type=password]::-ms-reveal{filter:invert(1) brightness(1.7)}
+
+/* Settings > Sidebar tabs: group editor */
+#navGroupEd{margin-bottom:22px}
+#navGroupEd .ng{border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin-top:10px}
+#navGroupEd .ng-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#navGroupEd .ng-h input{flex:1;min-width:0}
+#navGroupEd .ng-n{white-space:nowrap;font-size:12px}
+#navGroupEd .ng-t{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+#navGroupEd .ng-t .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#navGroupEd select{max-width:150px}
+#navGroupEd .ng-foot{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
