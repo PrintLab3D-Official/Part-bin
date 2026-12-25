@@ -1,0 +1,225 @@
+{
+  "manifest_version": "0.3",
+  "name": "parts-bin",
+  "display_name": "Parts Bin",
+  "version": "5.8.2",
+  "description": "Lets Claude look up, check and (with your OK) update your own Parts Bin inventory on this PC, with pop-ups for overviews, parts, BOM checks and drawer maps. Local only: no internet, no accounts.",
+  "long_description": "Connects Claude to **Parts Bin**, the free maker inventory app, running on this same computer.\n\nClaude looks at Parts Bin by itself whenever parts, projects or BOMs come up (no commands needed). It can search your parts, say which drawer or bag something is in, list low stock, check a BOM against what you have (have / short by N / missing, matched by Original ID, part number, then value + package), and see your projects, orders, compartments, daily tasks and calendar. It can also ask to add parts, change quantities, move parts, create and edit orders and projects (mark orders arrived, tick project steps), and add or tick off tasks and events.\n\n**How changes work.** The connector never edits your data itself. It leaves a request for Parts Bin, and Parts Bin checks it and applies it the same way it applies your own clicks. Every change appears in Parts Bin under *Changes by Claude* with an Undo button, and deleting a part, task or event always waits for you to press Delete in Parts Bin.\n\n**Privacy.** Everything stays on this PC. The connector has no network access at all and only reads the one file Parts Bin shares when you turn on *Settings → Online & Claude → Allow Claude connection* (off by default; editing is a separate switch). That file never contains your AI API key, assistant chats or memory, PIN, photos, settings or order tracking numbers. Turning the setting off deletes it. What Claude does with what it reads is covered by your Claude account's own privacy terms, as with anything else you share in a chat.\n\n**Updates itself.** The tools come from Parts Bin: when you update Parts Bin, the connector picks up the new tools the next time Claude starts. If Parts Bin's copy is ever missing or damaged, the copy built into this connector is used, so the tools always work.\n\n**Setup.** 1) In Parts Bin: Settings → Online & Claude → turn on *Online mode* and *Allow Claude connection* (and *Allow Claude to edit* if you want Claude to make changes). 2) Install this connector in the Claude desktop app. 3) Ask Claude things like \"What resistors do I have in 0603?\" or \"Check this BOM against my Parts Bin\".",
+  "author": {
+    "name": "PrintLab3D",
+    "url": "https://printlab3d-official.github.io"
+  },
+  "homepage": "https://printlab3d-official.github.io",
+  "support": "https://printlab3d-official.github.io/support.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrintLab3D-Official/Part-bin.git"
+  },
+  "icon": "icon.png",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "inventory",
+    "electronics",
+    "parts",
+    "bom",
+    "maker",
+    "3d printing",
+    "offline"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "show_inventory_overview",
+      "description": "Visual overview of the inventory in the chat"
+    },
+    {
+      "name": "show_parts",
+      "description": "Parts as visual cards in the chat"
+    },
+    {
+      "name": "show_bom_check",
+      "description": "A BOM check as a visual table"
+    },
+    {
+      "name": "show_compartment",
+      "description": "A map of one compartment"
+    },
+    {
+      "name": "log_print",
+      "description": "Take the grams a print used off a filament spool"
+    },
+    {
+      "name": "set_spool",
+      "description": "Correct one spool's grams or choose the spool in use"
+    },
+    {
+      "name": "search_parts",
+      "description": "Search the inventory by text, value, package, brand, in-stock"
+    },
+    {
+      "name": "get_part",
+      "description": "Full details for one part"
+    },
+    {
+      "name": "where_is",
+      "description": "Which compartment and cell a part is in"
+    },
+    {
+      "name": "compartment_contents",
+      "description": "Everything in one compartment"
+    },
+    {
+      "name": "low_stock",
+      "description": "Parts at or below their low-stock level"
+    },
+    {
+      "name": "check_bom",
+      "description": "Check a BOM: have / short by N / missing per line, with the match method"
+    },
+    {
+      "name": "list_projects",
+      "description": "Projects and the parts they need"
+    },
+    {
+      "name": "list_orders",
+      "description": "Orders and their lines (no tracking numbers)"
+    },
+    {
+      "name": "list_compartments",
+      "description": "All compartments"
+    },
+    {
+      "name": "list_tasks",
+      "description": "Daily tasks and calendar events"
+    },
+    {
+      "name": "add_part",
+      "description": "Ask Parts Bin to add a part"
+    },
+    {
+      "name": "update_part",
+      "description": "Ask Parts Bin to edit a part"
+    },
+    {
+      "name": "adjust_quantity",
+      "description": "Ask Parts Bin to set or change a quantity"
+    },
+    {
+      "name": "move_part",
+      "description": "Ask Parts Bin to move a part to another compartment"
+    },
+    {
+      "name": "delete_part",
+      "description": "Ask to delete a part (you confirm in Parts Bin)"
+    },
+    {
+      "name": "add_task",
+      "description": "Add a daily task"
+    },
+    {
+      "name": "edit_task",
+      "description": "Edit a task"
+    },
+    {
+      "name": "complete_task",
+      "description": "Tick off a task"
+    },
+    {
+      "name": "delete_task",
+      "description": "Ask to delete a task (you confirm in Parts Bin)"
+    },
+    {
+      "name": "add_event",
+      "description": "Add a calendar event"
+    },
+    {
+      "name": "edit_event",
+      "description": "Edit a calendar event"
+    },
+    {
+      "name": "delete_event",
+      "description": "Ask to delete an event (you confirm in Parts Bin)"
+    },
+    {
+      "name": "get_change_status",
+      "description": "Check what happened to a change request"
+    },
+    {
+      "name": "get_inventory",
+      "description": "Read the whole inventory in one go"
+    },
+    {
+      "name": "show_inventory_overview",
+      "description": "Pop-up: inventory dashboard with stock health and restock list"
+    },
+    {
+      "name": "show_parts",
+      "description": "Pop-up: part cards"
+    },
+    {
+      "name": "show_bom_check",
+      "description": "Pop-up: BOM check table"
+    },
+    {
+      "name": "show_compartment",
+      "description": "Pop-up: compartment map with the part highlighted"
+    },
+    {
+      "name": "connector_status",
+      "description": "Which connector code is running (updates itself with Parts Bin)"
+    },
+    {
+      "name": "add_order",
+      "description": "Add an incoming order"
+    },
+    {
+      "name": "edit_order",
+      "description": "Edit an order"
+    },
+    {
+      "name": "mark_order_arrived",
+      "description": "Mark an order arrived (adds its products to stock)"
+    },
+    {
+      "name": "delete_order",
+      "description": "Delete an order (needs your OK)"
+    },
+    {
+      "name": "add_project",
+      "description": "Add a project"
+    },
+    {
+      "name": "edit_project",
+      "description": "Edit a project"
+    },
+    {
+      "name": "tick_project_step",
+      "description": "Tick a project step"
+    },
+    {
+      "name": "delete_project",
+      "description": "Delete a project (needs your OK)"
+    }
+  ],
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

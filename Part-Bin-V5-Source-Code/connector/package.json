@@ -1,0 +1,22 @@
+{
+  "name": "parts-bin-connector",
+  "version": "5.8.2",
+  "private": true,
+  "description": "Local MCP connector that lets Claude read and (with your OK) edit your Parts Bin inventory on this PC.",
+  "type": "module",
+  "main": "server/index.js",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "sync-shared": "node scripts/sync-shared.mjs",
+    "test": "node scripts/sync-shared.mjs && node --test scripts/test-connector.mjs",
+    "pack": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.0",
+    "@modelcontextprotocol/server": "2.1.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2"
+  }
+}
